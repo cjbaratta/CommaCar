@@ -1,5 +1,5 @@
 // Baseline generated from https://comma.ai/vehicles on 2026-07-30 (source updated July 15, 2026).
-// US-market additions verified on 2026-10-11 (source updated October 6, 2026); existing entries preserved.
+// US-market additions verified on 2026-12-11 (source updated December 5, 2026); existing entries preserved.
 export const commaVehicles = [
   {
     "id": "acura-ilx-2016",
@@ -3055,14 +3055,15 @@ export const commaVehicles = [
     "years": [
       2022,
       2023,
-      2024
+      2024,
+      2025
     ],
-    "yearsLabel": "2022, 2023, 2024",
+    "yearsLabel": "2022, 2023, 2024, 2025",
     "requirement": "openpilot will work with all packages and trims of this car.",
     "note": "",
     "harness": "Toyota A",
     "capability": "openpilot upgrades your Lexus IS with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Lexus IS 2022-24"
+    "shopUrl": "https://comma.ai/shop/comma-four?harness=Lexus IS 2022-25"
   },
   {
     "id": "lexus-lc-2024",
