@@ -17,6 +17,18 @@ A lightweight static Vite app for finding US-market vehicles with comma.ai openp
 - `npm run format` trims trailing whitespace and ensures final newlines.
 - `npm run build:data` regenerates compatibility data from a saved comma.ai vehicles HTML page at `/tmp/comma-vehicles.html`.
 
+## Publishing a blog post
+
+Save a new or updated article in `posts/`. From an up-to-date `main` branch, replace the example filename and run:
+
+```sh
+npm run publish:post -- posts/my-article.md
+```
+
+This **commits and pushes to GitHub**, which starts the Netlify production build. It tests a temporary copy of the committed site with only the selected post added or updated. It includes the generated sitemap when it changes. Other local drafts stay out of the release. If your working sitemap has unrelated edits, the command stops before replacing it.
+
+Wait for the production deploy on [Netlify](https://app.netlify.com/projects/pilotcompatible/deploys) to match the printed GitHub commit. Check the live article, blog index and sitemap, then complete the IndexNow steps below. A direct upload can be overwritten by the next Git deployment. Always publish through GitHub.
+
 ## IndexNow
 
 The IndexNow key file is published from `public/` so search engines can verify ownership of `https://www.pilotcompatible.com`.
