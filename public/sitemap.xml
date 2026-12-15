@@ -53,6 +53,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.pilotcompatible.com/blog/which-vw-id-4-years-work-with-openpilot</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pilotcompatible.com/blog/why-your-car-might-not-work-with-openpilot-a-friendly-guide-to-compatibility</loc>
     <priority>0.8</priority>
   </url>
