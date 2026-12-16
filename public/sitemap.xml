@@ -41,6 +41,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.pilotcompatible.com/blog/openpilot-1-0-what-changes-for-drivers</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pilotcompatible.com/blog/openpilot-vs-tesla-autopilot-vs-gm-super-cruise</loc>
     <priority>0.8</priority>
   </url>
