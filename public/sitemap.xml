@@ -29,6 +29,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.pilotcompatible.com/blog/can-you-use-openpilot-in-snow-and-ice</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pilotcompatible.com/blog/cheapest-openpilot-setup</loc>
     <priority>0.8</priority>
   </url>
