@@ -64,7 +64,7 @@ test("body-style filter uses enriched metadata instead of brittle sedan tokens",
 });
 
 test("default vehicle source hides non-US-market rows", () => {
-  assert.ok(vehicles.some((vehicle) => vehicle.model.includes("Korea only")));
+  assert.ok(!vehicles.some((vehicle) => vehicle.model.includes("Korea only")));
   assert.ok(!usVehicles.some((vehicle) => vehicle.model.includes("Korea only")));
   assert.ok(!usVehicles.some((vehicle) => vehicle.model.includes("Singapore")));
   assert.ok(!filterVehicles(baseState).some((vehicle) => vehicle.model.includes("Korea only")));

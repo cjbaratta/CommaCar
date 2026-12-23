@@ -1,3 +1,4 @@
+import { featuredGuide, guideLink, modelGuide } from "./lib/guides.js";
 import {
   accFilterOptions,
   alcFilterOptions,
@@ -20,7 +21,6 @@ import {
   makes,
   topTargets,
   usVehicles,
-  vehicles as allCompatibilityRows,
 } from "./lib/vehicles.js";
 
 const PAGE_SIZE = 18;
@@ -101,10 +101,6 @@ function multiSelectControl(title, group, options, helpText) {
       </div>
     </details>
   `;
-}
-
-function stat(label, value) {
-  return `<div class="stat"><strong>${h(value)}</strong><span>${h(label)}</span></div>`;
 }
 
 function advancedFilterSummary() {
@@ -199,6 +195,7 @@ function marketBadges(vehicle) {
 }
 
 function vehicleCard(vehicle, safeState) {
+  const guide = modelGuide(vehicle);
   return `
     <article class="vehicle-card" aria-label="${h(vehicle.make)} ${h(vehicle.model)}">
       <div class="card-head">
@@ -222,6 +219,7 @@ function vehicleCard(vehicle, safeState) {
         ${actionSection("Listings", marketplaceLinks(vehicle, safeState), "marketplace-section")}
         <details class="card-more">
           <summary>Research and kit</summary>
+          ${guide ? guideLink(guide) : ""}
           ${actionSection("Research", [...reviewLinks(vehicle), ["Comma kit", vehicle.shopUrl, "kit-link"]], "research-section")}
         </details>
       </div>
@@ -276,19 +274,7 @@ function analysisRow(result) {
 }
 
 function renderShell() {
-  app.innerHTML = `
-    <a href="#vehicle-grid" class="skip-link">Skip to results</a>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">PilotCompatible</span>
-        <h1>Find openpilot-ready cars near you.</h1>
-        <p>Browse compatible US-market models, compare trim requirements, and launch marketplace searches.</p>
-        <p class="hero-explainer">openpilot is an open-source driver assistance system by <a href="https://comma.ai" target="_blank" rel="noreferrer" class="hero-link">comma.ai</a> — like Autopilot, but for non-Tesla vehicles.</p>
-        <nav class="hero-blog-nav" aria-label="Site sections">
-          <a href="/blog/" class="hero-blog-link">Guides &amp; blog &#8594;</a>
-        </nav>
-      </div>
-      <div class="control-panel" aria-label="Search filters">
+  app.querySelector("#filters").innerHTML = `
         <label class="search main-search">Model, trim, or capability<input data-bind="query" value="${h(state.query)}" placeholder="Corolla, EV6, stop & go, 2021..." /></label>
         <label>ZIP code<input data-bind="zip" value="${h(state.zip)}" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="e.g. 90210" aria-describedby="zip-help" /></label>
         <label>Radius<input data-bind="radius" value="${h(state.radius)}" inputmode="numeric" pattern="[0-9]*" aria-describedby="radius-help" /></label>
@@ -318,11 +304,8 @@ function renderShell() {
           </div>
         </details>
         <button class="clear-filters-btn" data-action="clear-filters" style="display:none">Clear filters</button>
-      </div>
-    </section>
-
-    <section id="stats" class="stats" aria-label="Compatibility statistics"></section>
-
+  `;
+  app.querySelector("#finder-results").innerHTML = `
     <section class="search-board">
       <div class="search-header">
         <div>
@@ -345,7 +328,7 @@ function renderShell() {
           <h2>Supported models</h2>
         </div>
         <div class="source-note">
-          Data sourced from <a href="https://comma.ai/vehicles" target="_blank" rel="noreferrer">comma.ai/vehicles</a>, last checked July 30, 2026 (source updated July 15, 2026). Always confirm trim and package before buying.
+          <a href="/vehicles/">Browse all vehicles by make</a> or check current requirements at <a href="https://comma.ai/vehicles" target="_blank" rel="noreferrer">comma.ai/vehicles</a>. Confirm trim and package before buying.
         </div>
         <div id="vehicle-grid" class="vehicle-grid"></div>
         <div id="pagination"></div>
@@ -369,31 +352,6 @@ function renderShell() {
         <div id="listing-results" class="listing-results"></div>
       </details>
     </section>
-
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div class="footer-brand">
-          <span class="eyebrow">PilotCompatible</span>
-          <p>Find openpilot-compatible cars near you. Browse supported models, compare trim requirements, and launch marketplace searches.</p>
-          <p class="footer-copyright">&copy; ${new Date().getFullYear()} Skyward Design. All rights reserved.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Site map">
-          <div class="footer-nav-group">
-            <strong>Tool</strong>
-            <a href="/">Vehicle finder</a>
-            <a href="/#vehicle-grid">Supported models</a>
-            <a href="https://comma.ai/vehicles" target="_blank" rel="noreferrer">comma.ai vehicles</a>
-          </div>
-          <div class="footer-nav-group">
-            <strong>Blog</strong>
-            <a href="/blog/">All posts</a>
-            <a href="/blog/install-openpilot-toyota-corolla.html">Install guide: Toyota Corolla</a>
-            <a href="/blog/openpilot-vs-tesla-autopilot-vs-gm-super-cruise.html">openpilot vs. Autopilot vs. Super Cruise</a>
-            <a href="/blog/best-evs-under-30000-openpilot-2025.html">Best EVs under $30k (2025)</a>
-          </div>
-        </nav>
-      </div>
-    </footer>
   `;
 }
 
@@ -448,10 +406,12 @@ function renderDynamic() {
   );
 
   updateFilterCounts();
-  app.querySelector("#stats").innerHTML = [
-    stat("compatible vehicles", filtered.length),
-    stat("in database", usVehicles.length),
-  ].join("");
+  app.querySelector("#match-count").textContent = filtered.length;
+  const slot = app.querySelector("#guide-slot");
+  const guide = featuredGuide(safeState, filtered);
+  if (slot.firstElementChild?.getAttribute("href") !== `/blog/${guide[0]}`) {
+    slot.innerHTML = guideLink(guide, true);
+  }
 
   const clearBtn = app.querySelector("[data-action='clear-filters']");
   if (clearBtn) clearBtn.style.display = hasActiveFilters() ? "" : "none";
@@ -502,7 +462,7 @@ function renderDynamic() {
   }
 
   const qs = stateToParams().toString();
-  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+  history.replaceState(null, "", (qs ? `?${qs}` : location.pathname) + location.hash);
 }
 
 function scheduleRender() {
@@ -555,7 +515,7 @@ function paramsToState() {
   if (p.has("alc")) state.alcFilters = p.get("alc").split(",");
   if (p.has("acc")) state.accFilters = p.get("acc").split(",");
   if (p.has("sup")) state.supportFilters = p.get("sup").split(",");
-  if (p.has("ev")) state.evOnly = true;
+  if (p.has("ev") || p.get("evOnly") === "true") state.evOnly = true;
   if (p.has("hybrid")) state.hybridOnly = true;
   if (p.has("fav")) state.onlyRecommended = true;
 }

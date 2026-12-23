@@ -131,30 +131,6 @@ const electricTokens = [
   "solterra",
 ];
 
-const nonUsPatterns = [
-  "australia",
-  "brazil",
-  "china",
-  "europe",
-  "korea",
-  "non-us",
-  "singapore",
-  "south america",
-  "southeast asia",
-  "taiwan",
-];
-
-const nonUsVehicleIds = new Set([
-  "ford-focus-2018",
-  "ford-focus-hybrid-2018",
-  "subaru-xv-2018",
-  "subaru-xv-2020",
-  "volkswagen-passat-2015",
-  "volkswagen-touran-2016",
-]);
-
-export const makes = [...new Set(commaVehicles.map((vehicle) => vehicle.make))].sort();
-
 export function capabilityFeatures(vehicle) {
   const text = vehicle.capability;
   const laneSpeed =
@@ -209,12 +185,6 @@ function isHybrid(vehicle) {
   return model.includes("hybrid") || model.includes("prius") || (vehicle.make === "Honda" && model === "prelude");
 }
 
-function isUsMarket(vehicle) {
-  if (nonUsVehicleIds.has(vehicle.id)) return false;
-  const marketText = normalize(vehicle.model);
-  return !nonUsPatterns.some((pattern) => marketText.includes(normalize(pattern)));
-}
-
 export function enrichVehicle(vehicle) {
   const marketplaceModel = stripModelQualifier(vehicle.model);
   const canonicalName = `${vehicle.make} ${marketplaceModel}`;
@@ -227,7 +197,6 @@ export function enrichVehicle(vehicle) {
     isElectric: false,
     isHybrid: false,
     isFavorite: favoriteNames.has(canonicalName),
-    isUsMarket: false,
     marketplaceModel,
     searchIndex: cleanText(`${vehicle.make} ${vehicle.model} ${marketplaceModel} ${vehicle.yearsLabel} ${vehicle.requirement} ${vehicle.note} ${vehicle.harness}`),
   };
@@ -238,14 +207,14 @@ export const vehicles = commaVehicles.map((vehicle) => {
   enriched.bodyStyle = classifyBodyStyle(enriched);
   enriched.isElectric = isBatteryElectric(enriched);
   enriched.isHybrid = isHybrid(enriched);
-  enriched.isUsMarket = isUsMarket(enriched);
   return enriched;
 });
 
-export const usVehicles = vehicles.filter((vehicle) => vehicle.isUsMarket);
+export const usVehicles = vehicles;
+export const makes = [...new Set(usVehicles.map(vehicle => vehicle.make))].sort();
 
 export function filterVehicles(state, sourceVehicles = usVehicles) {
-  const needle = normalize(state.query);
+  const needle = normalize(state.query).replace(/^vw\b/, "volkswagen").replace(/\bid4\b/g, "id 4");
   const minYear = Number(state.minYear);
 
   return sourceVehicles

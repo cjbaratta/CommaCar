@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { selectUsVehicles } from "./us-market.mjs";
 
 const source = process.argv[2] ?? "/tmp/comma-vehicles.html";
 const html = readFileSync(source, "utf8");
@@ -85,10 +86,12 @@ for (const [, , makeHtml, body] of makeSections) {
   }
 }
 
+const reviewed = selectUsVehicles(vehicles);
+if (!reviewed.length) throw new Error("No reviewed US vehicles parsed. Check the input markup before replacing the database.");
 mkdirSync("src/data", { recursive: true });
 writeFileSync(
   "src/data/vehicles.js",
-  `// Generated from https://comma.ai/vehicles on ${generatedOn}${sourceUpdated ? ` (source updated ${sourceUpdated})` : ""}.\nexport const commaVehicles = ${JSON.stringify(vehicles, null, 2)};\n`,
+  `// Generated from https://comma.ai/vehicles on ${generatedOn}${sourceUpdated ? ` (source updated ${sourceUpdated})` : ""}.\nexport const commaVehicles = ${JSON.stringify(reviewed, null, 2)};\n`,
 );
 
-console.log(`Wrote ${vehicles.length} vehicle compatibility rows.`);
+console.log(`Wrote ${reviewed.length} reviewed US rows from ${vehicles.length} source rows.`);

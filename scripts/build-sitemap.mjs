@@ -4,7 +4,7 @@ const ORIGIN = 'https://www.pilotcompatible.com';
 const postsDirectory = new URL('../posts/', import.meta.url);
 const sitemapFile = new URL('../public/sitemap.xml', import.meta.url);
 
-// Match the flat Markdown collection used by the blog's import.meta.glob.
+// Match the static article paths emitted by the Vite build.
 const postFiles = (await readdir(postsDirectory, { withFileTypes: true }))
   .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
   .map(entry => entry.name)
@@ -13,6 +13,7 @@ const postFiles = (await readdir(postsDirectory, { withFileTypes: true }))
 const paths = [
   '/',
   '/blog/',
+  '/vehicles/',
   ...postFiles.map(filename => `/blog/${encodeURIComponent(filename.slice(0, -3))}`),
 ];
 

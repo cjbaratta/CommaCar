@@ -10,12 +10,20 @@ A lightweight static Vite app for finding US-market vehicles with comma.ai openp
 
 - `npm run dev` starts the local Vite server.
 - `npm run build` regenerates the sitemap and creates the production build.
-- `npm run build:sitemap` refreshes `public/sitemap.xml` with the home page, canonical blog index, and every post in `posts/`.
+- `npm run build:sitemap` refreshes `public/sitemap.xml` with the home page, vehicle directory, canonical blog index, and every post in `posts/`.
 - `npm run indexnow:submit` submits the current sitemap URLs to IndexNow after a production deploy.
 - `npm test` runs the public-readiness regression tests.
 - `npm run lint` checks JavaScript syntax and repository hygiene.
 - `npm run format` trims trailing whitespace and ensures final newlines.
 - `npm run build:data` regenerates compatibility data from a saved comma.ai vehicles HTML page at `/tmp/comma-vehicles.html`.
+
+## Homepage and discovery
+
+The Vite build renders the homepage guides, blog index, articles, and the complete US vehicle directory at `/vehicles/` as HTML. The interactive finder uses the same vehicle data. Each article has a canonical URL and section links. The build also creates `/feed.xml` and `/llms.txt`. No submission happens during a build.
+
+The three latest cards are selected by publication date. To add a model-specific recommendation, update `src/lib/guides.js` and its tests. The featured link prioritizes an empty result, a matching model, the EV filter, then a budget up to $20,000. Other searches show the used-car checklist.
+
+Local development and builds read every Markdown file in `posts/`, including local drafts. For a release preview, build a copy containing only the intended articles, then run `npm exec -- vite preview --host 127.0.0.1` there.
 
 ## Publishing a blog post
 
@@ -39,4 +47,10 @@ After deploying a production build:
 2. Confirm the sitemap is reachable at `https://www.pilotcompatible.com/sitemap.xml`.
 3. Run `npm run indexnow:submit` to submit every URL from `public/sitemap.xml`.
 
-Compatibility data comes from `https://comma.ai/vehicles`; the baseline data was generated on July 30, 2026. US-market additions were verified on December 11, 2026 against the chart last updated December 5, 2026; existing entries were preserved.
+Compatibility data comes from `https://comma.ai/vehicles`; the baseline data was generated on July 30, 2026. US-market additions were verified on December 11, 2026 against the chart last updated December 5, 2026.
+
+### US-market coverage
+
+The US review on December 22, 2026 used the [EPA test-car files](https://www.epa.gov/compliance-and-fuel-economy-data/data-cars-used-testing-fuel-economy) alongside US model information. Test files alone do not establish retail availability or openpilot compatibility. For example, the [2024 Ford Explorer order guide](https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2024/order-guides/2024_Ford_Explorer_Order_Guide.pdf) removes both retail hybrids.
+
+Before adding a new model or variant, verify the US name, model years and hardware against the US manufacturer and comma.ai. Add the exact source label in `scripts/us-market.mjs` and constrain any mixed-market year ranges there. The importer only writes approved models and keeps the original source IDs and kit URLs. Check the diff for missing labels and hardware changes before releasing any regeneration.

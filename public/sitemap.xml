@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.pilotcompatible.com/vehicles/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pilotcompatible.com/blog/adas-names-autopilot-propilot-hda-explained</loc>
     <priority>0.8</priority>
   </url>

@@ -1,5 +1,6 @@
 // Baseline generated from https://comma.ai/vehicles on 2026-07-30 (source updated July 15, 2026).
-// US-market additions verified on 2026-12-11 (source updated December 5, 2026); existing entries preserved.
+// US-market additions verified on 2026-12-11 (source updated December 5, 2026).
+// US-market model and year review on 2026-12-22. See scripts/us-market.mjs.
 export const commaVehicles = [
   {
     "id": "acura-ilx-2016",
@@ -128,14 +129,13 @@ export const commaVehicles = [
     "make": "Audi",
     "model": "A3",
     "years": [
-      2014,
       2015,
       2016,
       2017,
       2018,
       2019
     ],
-    "yearsLabel": "2014, 2015, 2016, 2017, 2018, 2019",
+    "yearsLabel": "2015, 2016, 2017, 2018, 2019",
     "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
     "note": "",
     "harness": "VW J533",
@@ -156,20 +156,6 @@ export const commaVehicles = [
     "harness": "VW J533",
     "capability": "openpilot upgrades your Audi A3 Sportback e-tron with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Audi A3 Sportback e-tron 2017-18"
-  },
-  {
-    "id": "audi-q2-2018",
-    "make": "Audi",
-    "model": "Q2",
-    "years": [
-      2018
-    ],
-    "yearsLabel": "2018",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Audi Q2 with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Audi Q2 2018"
   },
   {
     "id": "audi-q3-2019",
@@ -379,25 +365,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Chrysler Pacifica Hybrid 2019-25"
   },
   {
-    "id": "cupra-ateca-2018",
-    "make": "CUPRA",
-    "model": "Ateca",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your CUPRA Ateca with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=CUPRA Ateca 2018-23"
-  },
-  {
     "id": "dodge-durango-2020",
     "make": "Dodge",
     "model": "Durango",
@@ -496,11 +463,10 @@ export const commaVehicles = [
     "make": "Ford",
     "model": "Escape Plug-in Hybrid",
     "years": [
-      2020,
       2021,
       2022
     ],
-    "yearsLabel": "2020, 2021, 2022",
+    "yearsLabel": "2021, 2022",
     "requirement": "openpilot requires the car to come equipped with Co-Pilot360 Assist+ .",
     "note": "",
     "harness": "Ford Q3",
@@ -564,10 +530,9 @@ export const commaVehicles = [
       2020,
       2021,
       2022,
-      2023,
-      2024
+      2023
     ],
-    "yearsLabel": "2020, 2021, 2022, 2023, 2024",
+    "yearsLabel": "2020, 2021, 2022, 2023",
     "requirement": "openpilot requires the car to come equipped with Co-Pilot360 Assist+ .",
     "note": "",
     "harness": "Ford Q3",
@@ -605,121 +570,6 @@ export const commaVehicles = [
     "harness": "Ford Q4",
     "capability": "openpilot upgrades your Ford F-150 Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford F-150 Hybrid 2021-23"
-  },
-  {
-    "id": "ford-focus-2018",
-    "make": "Ford",
-    "model": "Focus",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control with Lane Centering .",
-    "note": "Refers only to the Focus Mk4 (C519) available in Europe/China/Taiwan/Australasia, not the Focus Mk3 (C346) in North and South America/Southeast Asia.",
-    "harness": "Ford Q3",
-    "capability": "openpilot upgrades your Ford Focus with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Focus 2018-22"
-  },
-  {
-    "id": "ford-focus-hybrid-2018",
-    "make": "Ford",
-    "model": "Focus Hybrid",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control with Lane Centering .",
-    "note": "Refers only to the Focus Mk4 (C519) available in Europe/China/Taiwan/Australasia, not the Focus Mk3 (C346) in North and South America/Southeast Asia.",
-    "harness": "Ford Q3",
-    "capability": "openpilot upgrades your Ford Focus Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Focus Hybrid 2018-22"
-  },
-  {
-    "id": "ford-kuga-2020",
-    "make": "Ford",
-    "model": "Kuga",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control with Lane Centering .",
-    "note": "",
-    "harness": "Ford Q3",
-    "capability": "openpilot upgrades your Ford Kuga with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Kuga 2020-23"
-  },
-  {
-    "id": "ford-kuga-hybrid-2020",
-    "make": "Ford",
-    "model": "Kuga Hybrid",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control with Lane Centering .",
-    "note": "",
-    "harness": "Ford Q3",
-    "capability": "openpilot upgrades your Ford Kuga Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Kuga Hybrid 2020-23"
-  },
-  {
-    "id": "ford-kuga-hybrid-2024",
-    "make": "Ford",
-    "model": "Kuga Hybrid",
-    "years": [
-      2024
-    ],
-    "yearsLabel": "2024",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Ford Q4",
-    "capability": "openpilot upgrades your Ford Kuga Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Kuga Hybrid 2024"
-  },
-  {
-    "id": "ford-kuga-plug-in-hybrid-2020",
-    "make": "Ford",
-    "model": "Kuga Plug-in Hybrid",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control with Lane Centering .",
-    "note": "",
-    "harness": "Ford Q3",
-    "capability": "openpilot upgrades your Ford Kuga Plug-in Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Kuga Plug-in Hybrid 2020-23"
-  },
-  {
-    "id": "ford-kuga-plug-in-hybrid-2024",
-    "make": "Ford",
-    "model": "Kuga Plug-in Hybrid",
-    "years": [
-      2024
-    ],
-    "yearsLabel": "2024",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Ford Q4",
-    "capability": "openpilot upgrades your Ford Kuga Plug-in Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Kuga Plug-in Hybrid 2024"
   },
   {
     "id": "ford-maverick-2022",
@@ -809,20 +659,6 @@ export const commaVehicles = [
     "harness": "Ford Q4",
     "capability": "openpilot upgrades your Ford Ranger with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Ford Ranger 2024"
-  },
-  {
-    "id": "genesis-g70-2018",
-    "make": "Genesis",
-    "model": "G70",
-    "years": [
-      2018
-    ],
-    "yearsLabel": "2018",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai F",
-    "capability": "openpilot upgrades your Genesis G70 with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Genesis G70 2018"
   },
   {
     "id": "genesis-g70-2019",
@@ -934,10 +770,9 @@ export const commaVehicles = [
     "make": "Genesis",
     "model": "GV60 (Performance Trim)",
     "years": [
-      2022,
       2023
     ],
-    "yearsLabel": "2022, 2023",
+    "yearsLabel": "2023",
     "requirement": "openpilot will work with all packages and trims of this car.",
     "note": "",
     "harness": "Hyundai K",
@@ -974,20 +809,6 @@ export const commaVehicles = [
     "harness": "Hyundai M",
     "capability": "openpilot upgrades your Genesis GV70 (3.5T Trim, without HDA II) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Genesis GV70 (3.5T Trim, without HDA II) 2022-23"
-  },
-  {
-    "id": "genesis-gv70-electrified-australia-only-2022",
-    "make": "Genesis",
-    "model": "GV70 Electrified (Australia Only)",
-    "years": [
-      2022
-    ],
-    "yearsLabel": "2022",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai Q",
-    "capability": "openpilot upgrades your Genesis GV70 Electrified (Australia Only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Genesis GV70 Electrified (Australia Only) 2022"
   },
   {
     "id": "genesis-gv70-electrified-with-hda-ii-2023",
@@ -1101,20 +922,6 @@ export const commaVehicles = [
     "harness": "Honda Bosch C",
     "capability": "openpilot upgrades your Honda Accord Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Accord Hybrid 2023-26"
-  },
-  {
-    "id": "honda-city-brazil-only-2023",
-    "make": "Honda",
-    "model": "City (Brazil only)",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
-    "harness": "Honda Bosch B",
-    "capability": "openpilot upgrades your Honda City (Brazil only) with automated lane centering above 14 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda City (Brazil only) 2023"
   },
   {
     "id": "honda-civic-2016",
@@ -1231,20 +1038,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Civic Hatchback Hybrid 2025-26"
   },
   {
-    "id": "honda-civic-hatchback-hybrid-europe-only-2023",
-    "make": "Honda",
-    "model": "Civic Hatchback Hybrid (Europe only)",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
-    "harness": "Honda Bosch B",
-    "capability": "openpilot upgrades your Honda Civic Hatchback Hybrid (Europe only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Civic Hatchback Hybrid (Europe only) 2023"
-  },
-  {
     "id": "honda-civic-hybrid-2025",
     "make": "Honda",
     "model": "Civic Hybrid",
@@ -1315,14 +1108,11 @@ export const commaVehicles = [
     "make": "Honda",
     "model": "CR-V Hybrid",
     "years": [
-      2017,
-      2018,
-      2019,
       2020,
       2021,
       2022
     ],
-    "yearsLabel": "2017, 2018, 2019, 2020, 2021, 2022",
+    "yearsLabel": "2020, 2021, 2022",
     "requirement": "openpilot requires the car to come equipped with Honda Sensing .",
     "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
     "harness": "Honda Bosch A",
@@ -1348,20 +1138,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda CR-V Hybrid 2023-27"
   },
   {
-    "id": "honda-e-2020",
-    "make": "Honda",
-    "model": "e",
-    "years": [
-      2020
-    ],
-    "yearsLabel": "2020",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
-    "harness": "Honda Bosch A",
-    "capability": "openpilot upgrades your Honda e with automated lane centering above 3 mph , and adaptive cruise control that automatically resumes from a stop . This car may not be able to take tight turns on its own.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda e 2020"
-  },
-  {
     "id": "honda-fit-2018",
     "make": "Honda",
     "model": "Fit",
@@ -1376,20 +1152,6 @@ export const commaVehicles = [
     "harness": "Honda Nidec",
     "capability": "openpilot upgrades your Honda Fit with automated lane centering and adaptive cruise control while driving above 26 mph . This car may not be able to take tight turns on its own. Traffic light and stop sign handling is also available in Experimental mode .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Fit 2018-20"
-  },
-  {
-    "id": "honda-freed-2020",
-    "make": "Honda",
-    "model": "Freed",
-    "years": [
-      2020
-    ],
-    "yearsLabel": "2020",
-    "requirement": "openpilot requires the car to come equipped with Honda Sensing .",
-    "note": "",
-    "harness": "Honda Nidec",
-    "capability": "openpilot upgrades your Honda Freed with automated lane centering and adaptive cruise control while driving above 26 mph . This car may not be able to take tight turns on its own. Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Freed 2020"
   },
   {
     "id": "honda-hr-v-2019",
@@ -1444,34 +1206,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Insight 2019-22"
   },
   {
-    "id": "honda-inspire-2018",
-    "make": "Honda",
-    "model": "Inspire",
-    "years": [
-      2018
-    ],
-    "yearsLabel": "2018",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
-    "harness": "Honda Bosch A",
-    "capability": "openpilot upgrades your Honda Inspire with automated lane centering above 3 mph , and adaptive cruise control that automatically resumes from a stop . This car may not be able to take tight turns on its own.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Inspire 2018"
-  },
-  {
-    "id": "honda-n-box-2018",
-    "make": "Honda",
-    "model": "N-Box",
-    "years": [
-      2018
-    ],
-    "yearsLabel": "2018",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "Enabling longitudinal control (alpha) will disable all CMBS functionality, including AEB and FCW.",
-    "harness": "Honda Bosch A",
-    "capability": "openpilot upgrades your Honda N-Box with automated lane centering above 11 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda N-Box 2018"
-  },
-  {
     "id": "honda-odyssey-2018",
     "make": "Honda",
     "model": "Odyssey",
@@ -1505,35 +1239,6 @@ export const commaVehicles = [
     "harness": "Honda Bosch A",
     "capability": "openpilot upgrades your Honda Odyssey with automated lane centering above 43 mph , and adaptive cruise control that automatically resumes from a stop . This car may not be able to take tight turns on its own.",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Odyssey 2021-26"
-  },
-  {
-    "id": "honda-odyssey-singapore-2021",
-    "make": "Honda",
-    "model": "Odyssey (Singapore)",
-    "years": [
-      2021
-    ],
-    "yearsLabel": "2021",
-    "requirement": "openpilot requires the car to come equipped with Honda Sensing .",
-    "note": "",
-    "harness": "Honda Nidec",
-    "capability": "openpilot upgrades your Honda Odyssey (Singapore) with automated lane centering and adaptive cruise control while driving above 19 mph . This car may not be able to take tight turns on its own. Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Odyssey (Singapore) 2021"
-  },
-  {
-    "id": "honda-odyssey-taiwan-2018",
-    "make": "Honda",
-    "model": "Odyssey (Taiwan)",
-    "years": [
-      2018,
-      2019
-    ],
-    "yearsLabel": "2018, 2019",
-    "requirement": "openpilot requires the car to come equipped with Honda Sensing .",
-    "note": "",
-    "harness": "Honda Nidec",
-    "capability": "openpilot upgrades your Honda Odyssey (Taiwan) with automated lane centering and adaptive cruise control while driving above 19 mph . This car may not be able to take tight turns on its own. Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Odyssey (Taiwan) 2018-19"
   },
   {
     "id": "honda-passport-2019",
@@ -1628,62 +1333,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Honda Ridgeline 2017-25"
   },
   {
-    "id": "hyundai-azera-2022",
-    "make": "Hyundai",
-    "model": "Azera",
-    "years": [
-      2022
-    ],
-    "yearsLabel": "2022",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai K",
-    "capability": "openpilot upgrades your Hyundai Azera with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Azera 2022"
-  },
-  {
-    "id": "hyundai-azera-hybrid-2019",
-    "make": "Hyundai",
-    "model": "Azera Hybrid",
-    "years": [
-      2019
-    ],
-    "yearsLabel": "2019",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai C",
-    "capability": "openpilot upgrades your Hyundai Azera Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Azera Hybrid 2019"
-  },
-  {
-    "id": "hyundai-azera-hybrid-2020",
-    "make": "Hyundai",
-    "model": "Azera Hybrid",
-    "years": [
-      2020
-    ],
-    "yearsLabel": "2020",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai K",
-    "capability": "openpilot upgrades your Hyundai Azera Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Azera Hybrid 2020"
-  },
-  {
-    "id": "hyundai-custin-2023",
-    "make": "Hyundai",
-    "model": "Custin",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai K",
-    "capability": "openpilot upgrades your Hyundai Custin with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Custin 2023"
-  },
-  {
     "id": "hyundai-elantra-2017",
     "make": "Hyundai",
     "model": "Elantra",
@@ -1733,12 +1382,11 @@ export const commaVehicles = [
     "make": "Hyundai",
     "model": "Elantra GT",
     "years": [
-      2017,
       2018,
       2019,
       2020
     ],
-    "yearsLabel": "2017, 2018, 2019, 2020",
+    "yearsLabel": "2018, 2019, 2020",
     "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
     "note": "",
     "harness": "Hyundai E",
@@ -1775,38 +1423,6 @@ export const commaVehicles = [
     "harness": "Hyundai J",
     "capability": "openpilot upgrades your Hyundai Genesis with automated lane centering above 37 mph , and adaptive cruise control while driving above 19 mph .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Genesis 2015-16"
-  },
-  {
-    "id": "hyundai-i30-2017",
-    "make": "Hyundai",
-    "model": "i30",
-    "years": [
-      2017,
-      2018,
-      2019
-    ],
-    "yearsLabel": "2017, 2018, 2019",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai E",
-    "capability": "openpilot upgrades your Hyundai i30 with automated lane centering above 32 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai i30 2017-19"
-  },
-  {
-    "id": "hyundai-ioniq-5-southeast-asia-and-europe-only-2022",
-    "make": "Hyundai",
-    "model": "Ioniq 5 (Southeast Asia and Europe only)",
-    "years": [
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2022, 2023, 2024",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai Q",
-    "capability": "openpilot upgrades your Hyundai Ioniq 5 (Southeast Asia and Europe only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Ioniq 5 (Southeast Asia and Europe only) 2022-24"
   },
   {
     "id": "hyundai-ioniq-5-with-hda-ii-2022",
@@ -1979,12 +1595,11 @@ export const commaVehicles = [
     "make": "Hyundai",
     "model": "Kona Electric",
     "years": [
-      2018,
       2019,
       2020,
       2021
     ],
-    "yearsLabel": "2018, 2019, 2020, 2021",
+    "yearsLabel": "2019, 2020, 2021",
     "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
     "note": "",
     "harness": "Hyundai G",
@@ -2005,34 +1620,6 @@ export const commaVehicles = [
     "harness": "Hyundai O",
     "capability": "openpilot upgrades your Hyundai Kona Electric with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Kona Electric 2022-23"
-  },
-  {
-    "id": "hyundai-kona-electric-with-hda-ii-korea-only-2023",
-    "make": "Hyundai",
-    "model": "Kona Electric (with HDA II, Korea only)",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai R",
-    "capability": "openpilot upgrades your Hyundai Kona Electric (with HDA II, Korea only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Kona Electric (with HDA II, Korea only) 2023"
-  },
-  {
-    "id": "hyundai-kona-hybrid-2020",
-    "make": "Hyundai",
-    "model": "Kona Hybrid",
-    "years": [
-      2020
-    ],
-    "yearsLabel": "2020",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai I",
-    "capability": "openpilot upgrades your Hyundai Kona Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Kona Hybrid 2020"
   },
   {
     "id": "hyundai-nexo-2021",
@@ -2191,20 +1778,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Sonata Hybrid 2020-23"
   },
   {
-    "id": "hyundai-staria-2023",
-    "make": "Hyundai",
-    "model": "Staria",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai K",
-    "capability": "openpilot upgrades your Hyundai Staria with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Staria 2023"
-  },
-  {
     "id": "hyundai-tucson-2021",
     "make": "Hyundai",
     "model": "Tucson",
@@ -2246,20 +1819,6 @@ export const commaVehicles = [
     "harness": "Hyundai N",
     "capability": "openpilot upgrades your Hyundai Tucson with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Tucson 2023-24"
-  },
-  {
-    "id": "hyundai-tucson-diesel-2019",
-    "make": "Hyundai",
-    "model": "Tucson Diesel",
-    "years": [
-      2019
-    ],
-    "yearsLabel": "2019",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai L",
-    "capability": "openpilot upgrades your Hyundai Tucson Diesel with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Hyundai Tucson Diesel 2019"
   },
   {
     "id": "hyundai-tucson-hybrid-2022",
@@ -2355,52 +1914,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia Carnival 2022-24"
   },
   {
-    "id": "kia-carnival-china-only-2023",
-    "make": "Kia",
-    "model": "Carnival (China only)",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai K",
-    "capability": "openpilot upgrades your Kia Carnival (China only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia Carnival (China only) 2023"
-  },
-  {
-    "id": "kia-ceed-2019",
-    "make": "Kia",
-    "model": "Ceed",
-    "years": [
-      2019,
-      2020,
-      2021
-    ],
-    "yearsLabel": "2019, 2020, 2021",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai E",
-    "capability": "openpilot upgrades your Kia Ceed with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia Ceed 2019-21"
-  },
-  {
-    "id": "kia-ev6-southeast-asia-only-2022",
-    "make": "Kia",
-    "model": "EV6 (Southeast Asia only)",
-    "years": [
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2022, 2023, 2024",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Hyundai P",
-    "capability": "openpilot upgrades your Kia EV6 (Southeast Asia only) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia EV6 (Southeast Asia only) 2022-24"
-  },
-  {
     "id": "kia-ev6-with-hda-ii-2022",
     "make": "Kia",
     "model": "EV6 (with HDA II)",
@@ -2479,50 +1992,6 @@ export const commaVehicles = [
     "harness": "Hyundai A",
     "capability": "openpilot upgrades your Kia K5 with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia K5 2021-24"
-  },
-  {
-    "id": "kia-k5-hybrid-2020",
-    "make": "Kia",
-    "model": "K5 Hybrid",
-    "years": [
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai A",
-    "capability": "openpilot upgrades your Kia K5 Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia K5 Hybrid 2020-22"
-  },
-  {
-    "id": "kia-k7-2017",
-    "make": "Kia",
-    "model": "K7",
-    "years": [
-      2017
-    ],
-    "yearsLabel": "2017",
-    "requirement": "openpilot requires the car to come equipped with Smart Cruise Control (SCC) .",
-    "note": "",
-    "harness": "Hyundai C",
-    "capability": "openpilot upgrades your Kia K7 with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia K7 2017"
-  },
-  {
-    "id": "kia-k8-hybrid-with-hda-ii-2023",
-    "make": "Kia",
-    "model": "K8 Hybrid (with HDA II)",
-    "years": [
-      2023
-    ],
-    "yearsLabel": "2023",
-    "requirement": "openpilot requires the car to come equipped with Highway Driving Assist II .",
-    "note": "",
-    "harness": "Hyundai Q",
-    "capability": "openpilot upgrades your Kia K8 Hybrid (with HDA II) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Kia K8 Hybrid (with HDA II) 2023"
   },
   {
     "id": "kia-niro-ev-2019",
@@ -2938,10 +2407,9 @@ export const commaVehicles = [
     "make": "Lexus",
     "model": "CT Hybrid",
     "years": [
-      2017,
-      2018
+      2017
     ],
-    "yearsLabel": "2017, 2018",
+    "yearsLabel": "2017",
     "requirement": "openpilot requires the car to come equipped with Lexus Safety System+ .",
     "note": "",
     "harness": "Toyota A",
@@ -3321,54 +2789,14 @@ export const commaVehicles = [
       2020,
       2021,
       2022,
-      2023,
-      2024
+      2023
     ],
-    "yearsLabel": "2020, 2021, 2022, 2023, 2024",
+    "yearsLabel": "2020, 2021, 2022, 2023",
     "requirement": "openpilot requires the car to come equipped with Co-Pilot360 Plus .",
     "note": "",
     "harness": "Ford Q3",
     "capability": "openpilot upgrades your Lincoln Aviator Plug-in Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Lincoln Aviator Plug-in Hybrid 2020-24"
-  },
-  {
-    "id": "man-etge-2020",
-    "make": "MAN",
-    "model": "eTGE",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023, 2024",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your MAN eTGE with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=MAN eTGE 2020-24"
-  },
-  {
-    "id": "man-tge-2017",
-    "make": "MAN",
-    "model": "TGE",
-    "years": [
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your MAN TGE with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=MAN TGE 2017-24"
   },
   {
     "id": "mazda-cx-5-2022",
@@ -3458,20 +2886,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Nissan Rogue 2018-20"
   },
   {
-    "id": "nissan-x-trail-2017",
-    "make": "Nissan",
-    "model": "X-Trail",
-    "years": [
-      2017
-    ],
-    "yearsLabel": "2017",
-    "requirement": "openpilot requires the car to come equipped with ProPILOT Assist .",
-    "note": "",
-    "harness": "Nissan A",
-    "capability": "openpilot upgrades your Nissan X-Trail with automated lane centering at all speeds , and adaptive cruise control.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Nissan X-Trail 2017"
-  },
-  {
     "id": "ram-1500-2019",
     "make": "Ram",
     "model": "1500",
@@ -3521,47 +2935,6 @@ export const commaVehicles = [
     "harness": "Rivian A",
     "capability": "openpilot upgrades your Rivian R1T with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Rivian R1T 2022-24"
-  },
-  {
-    "id": "seat-ateca-2016",
-    "make": "SEAT",
-    "model": "Ateca",
-    "years": [
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your SEAT Ateca with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=SEAT Ateca 2016-23"
-  },
-  {
-    "id": "seat-leon-2014",
-    "make": "SEAT",
-    "model": "Leon",
-    "years": [
-      2014,
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020
-    ],
-    "yearsLabel": "2014, 2015, 2016, 2017, 2018, 2019, 2020",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your SEAT Leon with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=SEAT Leon 2014-20"
   },
   {
     "id": "subaru-ascent-2019",
@@ -3692,191 +3065,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Subaru Outback 2020-22"
   },
   {
-    "id": "subaru-xv-2018",
-    "make": "Subaru",
-    "model": "XV",
-    "years": [
-      2018,
-      2019
-    ],
-    "yearsLabel": "2018, 2019",
-    "requirement": "openpilot requires the car to come equipped with EyeSight Driver Assistance .",
-    "note": "In the non-US market, openpilot requires the car to come equipped with EyeSight with Lane Keep Assistance.",
-    "harness": "Subaru A",
-    "capability": "openpilot upgrades your Subaru XV with automated lane centering at all speeds , and adaptive cruise control. This car may not be able to take tight turns on its own.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Subaru XV 2018-19"
-  },
-  {
-    "id": "subaru-xv-2020",
-    "make": "Subaru",
-    "model": "XV",
-    "years": [
-      2020,
-      2021
-    ],
-    "yearsLabel": "2020, 2021",
-    "requirement": "openpilot requires the car to come equipped with EyeSight Driver Assistance .",
-    "note": "In the non-US market, openpilot requires the car to come equipped with EyeSight with Lane Keep Assistance.",
-    "harness": "Subaru A",
-    "capability": "openpilot upgrades your Subaru XV with automated lane centering at all speeds , and adaptive cruise control.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Subaru XV 2020-21"
-  },
-  {
-    "id": "koda-fabia-2022",
-    "make": "Škoda",
-    "model": "Fabia",
-    "years": [
-      2022,
-      2023
-    ],
-    "yearsLabel": "2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Fabia with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Fabia 2022-23"
-  },
-  {
-    "id": "koda-kamiq-2021",
-    "make": "Škoda",
-    "model": "Kamiq",
-    "years": [
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Kamiq with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Kamiq 2021-23"
-  },
-  {
-    "id": "koda-karoq-2019",
-    "make": "Škoda",
-    "model": "Karoq",
-    "years": [
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Karoq with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Karoq 2019-23"
-  },
-  {
-    "id": "koda-kodiaq-2017",
-    "make": "Škoda",
-    "model": "Kodiaq",
-    "years": [
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2017, 2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Kodiaq with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Kodiaq 2017-23"
-  },
-  {
-    "id": "koda-octavia-2015",
-    "make": "Škoda",
-    "model": "Octavia",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Octavia with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Octavia 2015-19"
-  },
-  {
-    "id": "koda-octavia-rs-2016",
-    "make": "Škoda",
-    "model": "Octavia RS",
-    "years": [
-      2016
-    ],
-    "yearsLabel": "2016",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Octavia RS with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Octavia RS 2016"
-  },
-  {
-    "id": "koda-octavia-scout-2017",
-    "make": "Škoda",
-    "model": "Octavia Scout",
-    "years": [
-      2017,
-      2018,
-      2019
-    ],
-    "yearsLabel": "2017, 2018, 2019",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Octavia Scout with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Octavia Scout 2017-19"
-  },
-  {
-    "id": "koda-scala-2020",
-    "make": "Škoda",
-    "model": "Scala",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Scala with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Scala 2020-23"
-  },
-  {
-    "id": "koda-superb-2015",
-    "make": "Škoda",
-    "model": "Superb",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Some Škoda vehicles are equipped with heated windshields, which are known to block GPS signal needed for some comma four functionality.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Škoda Superb with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Škoda Superb 2015-22"
-  },
-  {
     "id": "tesla-model-3-with-hw3-2019",
     "make": "Tesla",
     "model": "Model 3 (with HW3)",
@@ -3940,35 +3128,6 @@ export const commaVehicles = [
     "harness": "Tesla B",
     "capability": "openpilot upgrades your Tesla Model Y (with HW4) with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Tesla Model Y (with HW4) 2024-25"
-  },
-  {
-    "id": "toyota-alphard-2019",
-    "make": "Toyota",
-    "model": "Alphard",
-    "years": [
-      2019,
-      2020
-    ],
-    "yearsLabel": "2019, 2020",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota Alphard with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Alphard 2019-20"
-  },
-  {
-    "id": "toyota-alphard-hybrid-2021",
-    "make": "Toyota",
-    "model": "Alphard Hybrid",
-    "years": [
-      2021
-    ],
-    "yearsLabel": "2021",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota Alphard Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Alphard Hybrid 2021"
   },
   {
     "id": "toyota-avalon-2016",
@@ -4064,12 +3223,11 @@ export const commaVehicles = [
     "make": "Toyota",
     "model": "C-HR",
     "years": [
-      2017,
       2018,
       2019,
       2020
     ],
-    "yearsLabel": "2017, 2018, 2019, 2020",
+    "yearsLabel": "2018, 2019, 2020",
     "requirement": "openpilot will work with all packages and trims of this car.",
     "note": "",
     "harness": "Toyota A",
@@ -4089,38 +3247,6 @@ export const commaVehicles = [
     "harness": "Toyota A",
     "capability": "openpilot upgrades your Toyota C-HR with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota C-HR 2021"
-  },
-  {
-    "id": "toyota-c-hr-hybrid-2017",
-    "make": "Toyota",
-    "model": "C-HR Hybrid",
-    "years": [
-      2017,
-      2018,
-      2019,
-      2020
-    ],
-    "yearsLabel": "2017, 2018, 2019, 2020",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota C-HR Hybrid with automated lane centering at all speeds , and adaptive cruise control.",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota C-HR Hybrid 2017-20"
-  },
-  {
-    "id": "toyota-c-hr-hybrid-2021",
-    "make": "Toyota",
-    "model": "C-HR Hybrid",
-    "years": [
-      2021,
-      2022
-    ],
-    "yearsLabel": "2021, 2022",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota C-HR Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota C-HR Hybrid 2021-22"
   },
   {
     "id": "toyota-camry-2018",
@@ -4221,39 +3347,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Corolla 2020-22"
   },
   {
-    "id": "toyota-corolla-cross-non-us-only-2020",
-    "make": "Toyota",
-    "model": "Corolla Cross (Non-US only)",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota Corolla Cross (Non-US only) with automated lane centering and adaptive cruise control while driving above 17 mph . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Corolla Cross (Non-US only) 2020-23"
-  },
-  {
-    "id": "toyota-corolla-cross-hybrid-non-us-only-2020",
-    "make": "Toyota",
-    "model": "Corolla Cross Hybrid (Non-US only)",
-    "years": [
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2020, 2021, 2022",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota Corolla Cross Hybrid (Non-US only) with automated lane centering and adaptive cruise control while driving above 17 mph . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Corolla Cross Hybrid (Non-US only) 2020-22"
-  },
-  {
     "id": "toyota-corolla-hatchback-2019",
     "make": "Toyota",
     "model": "Corolla Hatchback",
@@ -4285,23 +3378,6 @@ export const commaVehicles = [
     "harness": "Toyota A",
     "capability": "openpilot upgrades your Toyota Corolla Hybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop . Traffic light and stop sign handling is also available in Experimental mode .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Corolla Hybrid 2020-22"
-  },
-  {
-    "id": "toyota-corolla-hybrid-south-america-only-2020",
-    "make": "Toyota",
-    "model": "Corolla Hybrid (South America only)",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot will work with all packages and trims of this car.",
-    "note": "",
-    "harness": "Toyota A",
-    "capability": "openpilot upgrades your Toyota Corolla Hybrid (South America only) with automated lane centering and adaptive cruise control while driving above 17 mph . Traffic light and stop sign handling is also available in Experimental mode .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Toyota Corolla Hybrid (South America only) 2020-23"
   },
   {
     "id": "toyota-highlander-2017",
@@ -4646,70 +3722,18 @@ export const commaVehicles = [
     "make": "Volkswagen",
     "model": "Arteon",
     "years": [
-      2018,
       2019,
       2020,
       2021,
       2022,
       2023
     ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023",
+    "yearsLabel": "2019, 2020, 2021, 2022, 2023",
     "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
     "note": "",
     "harness": "VW J533",
     "capability": "openpilot upgrades your Volkswagen Arteon with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Arteon 2018-23"
-  },
-  {
-    "id": "volkswagen-arteon-ehybrid-2020",
-    "make": "Volkswagen",
-    "model": "Arteon eHybrid",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Arteon eHybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Arteon eHybrid 2020-23"
-  },
-  {
-    "id": "volkswagen-arteon-r-2020",
-    "make": "Volkswagen",
-    "model": "Arteon R",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Arteon R with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Arteon R 2020-23"
-  },
-  {
-    "id": "volkswagen-arteon-shooting-brake-2020",
-    "make": "Volkswagen",
-    "model": "Arteon Shooting Brake",
-    "years": [
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Arteon Shooting Brake with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Arteon Shooting Brake 2020-23"
   },
   {
     "id": "volkswagen-atlas-2018",
@@ -4747,108 +3771,17 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Atlas Cross Sport 2020-22"
   },
   {
-    "id": "volkswagen-california-2021",
-    "make": "Volkswagen",
-    "model": "California",
-    "years": [
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen California with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen California 2021-23"
-  },
-  {
-    "id": "volkswagen-caravelle-2020",
-    "make": "Volkswagen",
-    "model": "Caravelle",
-    "years": [
-      2020
-    ],
-    "yearsLabel": "2020",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Caravelle with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Caravelle 2020"
-  },
-  {
-    "id": "volkswagen-cc-2018",
-    "make": "Volkswagen",
-    "model": "CC",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen CC with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen CC 2018-22"
-  },
-  {
-    "id": "volkswagen-crafter-2017",
-    "make": "Volkswagen",
-    "model": "Crafter",
-    "years": [
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Crafter with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Crafter 2017-24"
-  },
-  {
-    "id": "volkswagen-e-crafter-2018",
-    "make": "Volkswagen",
-    "model": "e-Crafter",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023, 2024",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen e-Crafter with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen e-Crafter 2018-24"
-  },
-  {
     "id": "volkswagen-e-golf-2014",
     "make": "Volkswagen",
     "model": "e-Golf",
     "years": [
-      2014,
       2015,
       2016,
       2017,
       2018,
-      2019,
-      2020
+      2019
     ],
-    "yearsLabel": "2014, 2015, 2016, 2017, 2018, 2019, 2020",
+    "yearsLabel": "2015, 2016, 2017, 2018, 2019",
     "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
     "note": "",
     "harness": "VW J533",
@@ -4879,56 +3812,16 @@ export const commaVehicles = [
     "make": "Volkswagen",
     "model": "Golf Alltrack",
     "years": [
-      2015,
-      2016,
       2017,
       2018,
       2019
     ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019",
+    "yearsLabel": "2017, 2018, 2019",
     "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
     "note": "",
     "harness": "VW J533",
     "capability": "openpilot upgrades your Volkswagen Golf Alltrack with automated lane centering at all speeds , and adaptive cruise control.",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Golf Alltrack 2015-19"
-  },
-  {
-    "id": "volkswagen-golf-gtd-2015",
-    "make": "Volkswagen",
-    "model": "Golf GTD",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Golf GTD with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Golf GTD 2015-20"
-  },
-  {
-    "id": "volkswagen-golf-gte-2015",
-    "make": "Volkswagen",
-    "model": "Golf GTE",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Golf GTE with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Golf GTE 2015-20"
   },
   {
     "id": "volkswagen-golf-gti-2015",
@@ -4969,44 +3862,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Golf R 2015-19"
   },
   {
-    "id": "volkswagen-golf-sportsvan-2015",
-    "make": "Volkswagen",
-    "model": "Golf SportsVan",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Golf SportsVan with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Golf SportsVan 2015-20"
-  },
-  {
-    "id": "volkswagen-grand-california-2019",
-    "make": "Volkswagen",
-    "model": "Grand California",
-    "years": [
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024
-    ],
-    "yearsLabel": "2019, 2020, 2021, 2022, 2023, 2024",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Grand California with automated lane centering above 31 mph , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Grand California 2019-24"
-  },
-  {
     "id": "volkswagen-jetta-2019",
     "make": "Volkswagen",
     "model": "Jetta",
@@ -5041,140 +3896,6 @@ export const commaVehicles = [
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Jetta GLI 2021-23"
   },
   {
-    "id": "volkswagen-passat-2015",
-    "make": "Volkswagen",
-    "model": "Passat",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Refers only to the MQB-based European B8 Passat, not the NMS Passat in the USA/China/Mideast markets.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Passat with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Passat 2015-22"
-  },
-  {
-    "id": "volkswagen-passat-alltrack-2015",
-    "make": "Volkswagen",
-    "model": "Passat Alltrack",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Passat Alltrack with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Passat Alltrack 2015-22"
-  },
-  {
-    "id": "volkswagen-passat-gte-2015",
-    "make": "Volkswagen",
-    "model": "Passat GTE",
-    "years": [
-      2015,
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Passat GTE with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Passat GTE 2015-22"
-  },
-  {
-    "id": "volkswagen-polo-2018",
-    "make": "Volkswagen",
-    "model": "Polo",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Polo with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Polo 2018-23"
-  },
-  {
-    "id": "volkswagen-polo-gti-2018",
-    "make": "Volkswagen",
-    "model": "Polo GTI",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Polo GTI with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Polo GTI 2018-23"
-  },
-  {
-    "id": "volkswagen-t-cross-2021",
-    "make": "Volkswagen",
-    "model": "T-Cross",
-    "years": [
-      2021
-    ],
-    "yearsLabel": "2021",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot in software, but doesn't yet have a harness available from the comma store.",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen T-Cross with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen T-Cross 2021"
-  },
-  {
-    "id": "volkswagen-t-roc-2018",
-    "make": "Volkswagen",
-    "model": "T-Roc",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen T-Roc with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen T-Roc 2018-23"
-  },
-  {
     "id": "volkswagen-taos-2022",
     "make": "Volkswagen",
     "model": "Taos",
@@ -5189,54 +3910,6 @@ export const commaVehicles = [
     "harness": "VW J533",
     "capability": "openpilot upgrades your Volkswagen Taos with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Taos 2022-24"
-  },
-  {
-    "id": "volkswagen-teramont-2018",
-    "make": "Volkswagen",
-    "model": "Teramont",
-    "years": [
-      2018,
-      2019,
-      2020,
-      2021,
-      2022
-    ],
-    "yearsLabel": "2018, 2019, 2020, 2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Teramont with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Teramont 2018-22"
-  },
-  {
-    "id": "volkswagen-teramont-cross-sport-2021",
-    "make": "Volkswagen",
-    "model": "Teramont Cross Sport",
-    "years": [
-      2021,
-      2022
-    ],
-    "yearsLabel": "2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Teramont Cross Sport with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Teramont Cross Sport 2021-22"
-  },
-  {
-    "id": "volkswagen-teramont-x-2021",
-    "make": "Volkswagen",
-    "model": "Teramont X",
-    "years": [
-      2021,
-      2022
-    ],
-    "yearsLabel": "2021, 2022",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Teramont X with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Teramont X 2021-22"
   },
   {
     "id": "volkswagen-tiguan-2018",
@@ -5257,43 +3930,6 @@ export const commaVehicles = [
     "harness": "VW J533",
     "capability": "openpilot upgrades your Volkswagen Tiguan with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
     "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Tiguan 2018-24"
-  },
-  {
-    "id": "volkswagen-tiguan-ehybrid-2021",
-    "make": "Volkswagen",
-    "model": "Tiguan eHybrid",
-    "years": [
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Tiguan eHybrid with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Tiguan eHybrid 2021-23"
-  },
-  {
-    "id": "volkswagen-touran-2016",
-    "make": "Volkswagen",
-    "model": "Touran",
-    "years": [
-      2016,
-      2017,
-      2018,
-      2019,
-      2020,
-      2021,
-      2022,
-      2023
-    ],
-    "yearsLabel": "2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023",
-    "requirement": "openpilot requires the car to come equipped with Adaptive Cruise Control (ACC) & Lane Assist .",
-    "note": "",
-    "harness": "VW J533",
-    "capability": "openpilot upgrades your Volkswagen Touran with automated lane centering at all speeds , and adaptive cruise control that automatically resumes from a stop .",
-    "shopUrl": "https://comma.ai/shop/comma-four?harness=Volkswagen Touran 2016-23"
   },
   {
     "id": "acura-adx-2025",

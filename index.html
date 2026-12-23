@@ -34,9 +34,9 @@
       crossorigin
     />-->
     <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="icon" href="/favicon.ico" sizes="64x64" />
-    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="stylesheet" href="./src/styles.css" />
     <link rel="canonical" href="https://www.pilotcompatible.com/" />
     <!-- Privacy-friendly analytics by Plausible -->
@@ -59,10 +59,65 @@
     </script>
   </head>
   <body>
-    <main id="app"></main>
+    <main id="app">
+      <a href="#vehicle-grid" class="skip-link">Skip to results</a>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">PilotCompatible</span>
+          <h1>Find openpilot-ready cars near you.</h1>
+          <p>Browse compatible US-market models, compare trim requirements, and launch marketplace searches.</p>
+          <p class="hero-explainer">openpilot is an open-source driver assistance system by <a href="https://comma.ai" target="_blank" rel="noreferrer" class="hero-link">comma.ai</a> — like Autopilot, but for non-Tesla vehicles.</p>
+          <nav class="hero-blog-nav" aria-label="Site sections">
+            <a href="/blog/" class="hero-blog-link">Guides &amp; Blog &#8594;</a>
+          </nav>
+        </div>
+        <div class="control-panel" id="filters" aria-label="Search filters">
+          <a class="main-search" href="/vehicles/">Browse all supported vehicles by make →</a>
+        </div>
+      </section>
+
+      <section id="stats" class="stats" aria-label="Compatibility statistics and featured guide">
+        <div class="stat"><strong id="match-count"><!--count--></strong><span>compatible vehicles</span></div>
+        <div class="stat"><strong><!--count--></strong><span>in database</span></div>
+        <div id="guide-slot"><!--guide--></div>
+      </section>
+      <div id="finder-results">
+        <p class="directory-fallback" id="vehicle-grid">Check model years, trim requirements and harnesses in the <a href="/vehicles/">vehicle directory</a>. Enable JavaScript to filter vehicles and search listings.</p>
+      </div>
+      <section id="latest" class="latest" aria-labelledby="latest-heading">
+        <div class="latest-header">
+          <h2 id="latest-heading">Latest from the blog</h2>
+          <a href="/blog/">All guides &amp; news →</a>
+        </div>
+        <div class="latest-posts"><!--latest--></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-brand">
+          <span class="eyebrow">PilotCompatible</span>
+          <p>Find openpilot-compatible cars near you. Browse supported models, compare trim requirements, and launch marketplace searches.</p>
+          <p class="footer-copyright">&copy; <!--year--> Skyward Design. All rights reserved.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Site map">
+          <div class="footer-nav-group">
+            <strong>Tool</strong>
+            <a href="/">Vehicle finder</a>
+            <a href="/vehicles/">All supported models</a>
+            <a href="https://comma.ai/vehicles" target="_blank" rel="noreferrer">comma.ai vehicles</a>
+          </div>
+          <div class="footer-nav-group">
+            <strong>Guides &amp; Blog</strong>
+            <a href="/blog/">All articles</a>
+            <!--footer-guides-->
+            <a href="/feed.xml">RSS feed</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
     <script type="module" src="./src/app.js"></script>
     <script>
-      if ("serviceWorker" in navigator) {
+      if ("serviceWorker" in navigator && location.hostname === "www.pilotcompatible.com") {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("/sw.js");
         });
