@@ -1,90 +1,110 @@
 ---
 title: How to Install openpilot on a Toyota Corolla
 date: "2026-05-01T00:00:00.000Z"
-description: Step-by-step guide to installing openpilot on a Toyota Corolla. Covers hardware, harness selection, mounting, software setup, and first-drive calibration.
+description: A step-by-step guide to the Toyota A harness, windshield mount, software setup and first drive in a 2020–2022 US Corolla sedan.
 category: Installation
-readingTime: 8 min read
+readingTime: 6 min read
 ---
-The Toyota Corolla is one of the most popular openpilot platforms — it's widely available, affordable, and supported across a broad range of model years (2020–2022 with TSS-P, and 2023+ with the updated package). This guide walks you through everything you need to go from a stock Corolla to a fully operational openpilot installation.
+The Toyota Corolla is one of the easiest places to start with openpilot. If you're looking at a **2020–2022 US Corolla sedan**, even the base L makes the cut. The tricky part is getting the right hardware and getting the mount in the right spot the first time.
 
-> **Check compatibility first.** Use the [PilotCompatible vehicle finder](/) to confirm your exact model year is supported and to see which harness you need before ordering anything.
+This walkthrough covers that sedan and the **comma four**. If you're shopping for a hybrid, a hatchback or an older Corolla, start with the next section before ordering anything.
 
-## What You'll Need
+## Step 1 — Verify Your Corolla
 
-Before you start, gather the following hardware:
-- **comma 4** — the current flagship device from Comma.ai. Available at [comma.ai/shop](https://comma.ai/shop).
-- **Toyota Nidec harness** — required for 2020–2022 Corollas with TSS 2.0. The harness plugs inline with the existing LKAS camera connector; no cutting or splicing needed.
-- **Mount** — an angled mount designed for the comma 4. Comma sells an official mount that clips to the windshield near the rearview mirror.
-- **USB-C cable** (included with comma 4) for charging and data.
-- **Small flathead screwdriver** for releasing the camera connector clip.
+Here's how [comma's compatibility chart](https://comma.ai/vehicles#toyota) breaks down the US cars as of December 22, 2026.
 
-## Step 1 — Verify Your Trim and Package
+| Corolla | Listed years | What to know |
+|---|---|---|
+| Sedan | 2017–2019 | Factory adaptive cruise control (ACC) has a 19 mph acceleration threshold and no automatic resume |
+| Sedan | 2020–2022 | All trims, all-speed lane centering and automatic resume from a stop |
+| Hatchback | 2019–2022 | Look up the separate hatchback entry |
+| Hybrid | 2020–2022 | Select the hybrid entry when you order |
 
-Not every Corolla supports openpilot. You need a trim with Toyota Safety Sense (TSS), specifically a camera-based lane-centering system (LKAS). On 2020–2022 models, look for TSS 2.0. The easiest way to check: look at your windshield from outside the car. If you see a small forward-facing camera housing mounted near the rearview mirror, you have the right hardware.
+Toyota made [Safety Sense 2.0 standard on the 2020 sedan](https://pressroom.toyota.com/all-new-2020-toyota-corolla-ready-to-rock-the-sedan-world/). Seeing a camera behind the mirror on a newer car doesn't tell you whether openpilot can work with it. The US Corolla entries above end in 2022. The Corolla Cross is a separate vehicle.
 
-The LE, SE, XLE, and XSE trims on 2020+ Corollas all include TSS 2.0 as standard equipment. The base L trim does *not* — avoid it.
+**Why does the year matter if both sedans use Toyota A?** On a 2019 sedan, Toyota’s cruise control still manages your speed. On a 2020 sedan, openpilot can manage speed as well as steering. That's why the [Autospeed examples in our openpilot 1.0 guide](/blog/openpilot-1-0-what-changes-for-drivers) apply to one but not the other. A matching plug only answers the hardware question.
 
 ## Step 2 — Order and Unbox
 
-Order the comma 4 and the Toyota Nidec harness together from the Comma shop. Shipping is typically 2–4 business days within the US. In the box you'll find:
-- comma 4 unit
-- USB-C charging cable
-- Windshield mount
-- Quick-start card
+Select your exact Corolla in the [comma four shop](https://comma.ai/shop/comma-four). For the 2020–2022 sedan, the harness should say **Toyota A**. It's included in the $999 bundle.
 
-The harness ships separately as a coiled cable with two OBD-style connectors.
+Before you head out to the driveway, lay out the parts from [comma's setup guide](https://comma.ai/setup).
 
-## Step 3 — Mount the comma 4
+- **Comma four and two windshield mounts.** You only need one mount for this installation. Put the spare somewhere you'll remember if you ever replace the windshield.
+- **Toyota A connector and harness box.** The connector sits between the car's wiring and the factory camera. The box is where you'll connect the cable to the comma four.
+- **1.5-foot OBD-C cable.** This is the short run from the harness box to the windshield device.
+- **Comma power.** This is the optional connection to the car's OBD-II port. You can leave it in the box for the first installation.
 
-Clean the inside of your windshield where the mount will attach — a smudge-free surface is important for camera calibration. Position the mount roughly 4 inches below the rearview mirror, centered on the windshield. Press the mount firmly against the glass for 30 seconds.
+Select your vehicle in the setup guide and keep the pictures handy. The connector on the OBD-C cable looks like USB-C, so keep it with the kit to avoid mixing it up with a phone charging cable.
 
-Slide the comma 4 into the mount from the bottom until it clicks. The device screen should face the driver with the camera array pointing forward through the windshield.
+## Step 3 — Install the Harness
 
-## Step 4 — Install the Harness
+With the car parked and turned off, remove the plastic trim behind the rearview mirror. On Toyotas the cover often slides outward. If it doesn't move easily, check the vehicle-specific directions before pulling harder.
 
-This is the most hands-on step, but it's straightforward. The Toyota Nidec harness plugs in-line with your vehicle's existing LKAS camera connector — no permanent modifications required.
-1. Locate the camera module behind the rearview mirror. It's a small rectangular housing. On most Corollas you'll need to gently pull back the fabric headliner trim to access the connector.
-2. Depress the release tab on the factory connector and unplug it from the camera module.
-3. Plug one end of the harness into the factory connector (the side that goes to the car's wiring loom) and the other end into the camera module. The connectors are keyed — they only go in one way.
-4. Route the harness cable neatly under the headliner trim toward the comma 4 mount. The harness has a USB-C tail that plugs directly into the comma 4.
-5. Plug the USB-C end into the comma 4. The device will receive power from the car's accessory circuit and turn on automatically when you start the vehicle.
+1. Unplug the factory connector from the camera module.
+2. Plug the factory connector into the harness, then connect the other end of the harness to the camera.
+3. Find a spot for the harness box under the cover. Test the fit before peeling off the adhesive backing and securing it.
+
+Leave the cover off until you've connected the device. It's much easier to check the cable routing while you can still see the box.
+
+## Step 4 — Mount the comma four
+
+Sit in the driver's seat and find a spot **high on the windshield, centered horizontally**, just below the trim. Check that you can see the screen, plug in the cable and remove the trim later. Follow local windshield-mounting rules.
+
+Before peeling anything, hold the device where it will sit and look at the windshield from outside. It's easy to line the mount up with the mirror cover and miss the center of the glass. [Comma’s mounting instructions](https://comma.ai/setup) call out horizontal centering because it affects where the car tracks in the lane.
+
+Clean the glass with the supplied wipe and let it dry. Peel the backing off the mount and press firmly from the center out to the edges. Check for air bubbles.
+
+Plug the OBD-C cable fully into the harness box and the comma four, then seat the device in the mount. Reinstall the mirror cover with the cable clear of the trim edges.
+
+**Do you need comma power?** It's optional. It connects the car's OBD-II port to the harness box and allows the device to stay powered and download updates while the car is off. You can add it later.
 
 ## Step 5 — First Boot and Software Setup
 
-On first boot, the comma 4 will guide you through setup. You'll need a comma account (free) and a Wi-Fi connection for the initial software download. The device downloads the latest version of openpilot over the air — this takes about 10 minutes on a good connection.
+Follow the prompts on the device to connect to the internet, complete software setup and review the training. You can use the [comma four without an account](https://blog.comma.ai/comma-four/). Pair it with [comma connect](https://comma.ai/connect) if you'd like to view recorded drives.
 
-During setup you'll be asked to confirm your car make, model, and year. Select **Toyota → Corolla → your year**. openpilot uses this to load the correct control parameters.
+openpilot identifies the car automatically. If the screen says the car is unrecognized or you're in dashcam mode, check [comma support](https://comma.ai/support) before planning a drive with assistance.
+
+### Before you leave the driveway
+
+- Check that the cover sits flush and you can see the screen from your normal driving position.
+- Look for warning lights on the Corolla's dash as well as messages on the comma four. If you see a new camera or safety-system warning, leave assistance off and resolve it first.
+- Locate the cruise cancel button and review the controls in the training. This is a much easier thing to do while parked.
+- If an update is waiting, follow the on-screen prompts, including any restart, while you're parked.
 
 ## Step 6 — Calibration Drive
 
-openpilot must calibrate its camera before full features become available. This typically takes 15–25 miles of highway driving. A progress bar appears on the comma 4 screen. During calibration:
-- Drive on a straight highway if possible — lane markings help calibration converge faster.
-- Avoid tunnels and heavy rain, which obscure lane lines.
-- You can use openpilot during calibration, but some features may be limited until it completes.
+Pick a familiar road in good conditions and drive manually. Follow the speed and progress prompts on the screen when it's safe to do so. There's no set number of highway miles you need to cover.
 
-Once calibration finishes you'll get a confirmation on-screen. From this point, all features — lane centering, adaptive cruise, and automatic lane changes — are fully active.
+Wondering why the percentage barely moved on the way out of your neighborhood? [The calibration routine in openpilot 1.0](https://github.com/commaai/openpilot/blob/v1.0/openpilot/selfdrive/locationd/calibrationd.py#L172-L182) looks for stretches of reasonably straight driving above 15 mph. A string of turns, red lights and stop signs won't give it much to work with. Drive normally and give it time.
+
+**Wait for calibration to finish.** [openpilot blocks engagement while calibration is incomplete](https://github.com/commaai/openpilot/blob/v1.0/openpilot/selfdrive/selfdrived/events.py#L835-L845). Once it's ready, choose an easy stretch of road for your first try.
+
+### What to expect on your first drive
+
+On a 2020–2022 sedan with [openpilot 1.0](https://blog.comma.ai/1.0release/), the speed you set is a ceiling. If you set it to 60 mph on a clear road, you may feel the car slow for a curve even though there's nobody ahead. Watch the road and decide for yourself whether you're slowing down enough.
+
+Keep your first drive simple. Learn how it feels to engage and cancel on a familiar stretch before tackling a busy commute. If you'd like to review a particular moment afterward, note the approximate time once you're safely parked so you can find it in the recording.
 
 ## Safety Tips
 
-- **Keep your hands on the wheel.** openpilot is a driver-assistance system, not autonomous driving. You must remain attentive and ready to take control at any moment.
-- **Learn the disengagement cues.** The system disengages if you press the brake, turn the steering wheel too forcefully, or if road conditions exceed its capabilities. A distinct alert sounds when this happens.
-- **Test on familiar roads first.** Get comfortable with how the system feels on a route you know well before using it in unfamiliar territory.
-- **Keep firmware updated.** Comma releases regular openpilot updates with improvements and bug fixes. The device downloads and installs updates automatically when parked and on Wi-Fi.
+- Keep watching the road and stay ready to steer and brake. Take over as soon as something looks wrong, even if you haven't heard an alert.
+- Use the brake or cruise cancel button to disengage. Steering yourself can override steering assistance while speed control remains active. Check the display.
+- Check your mirrors and blind spot yourself before changing lanes. Only signal and nudge the wheel to initiate a lane change when you've confirmed it's safe.
+- Read [openpilot's limitations](https://github.com/commaai/openpilot/blob/v1.0/docs/LIMITATIONS.md) and your owner's manual before your first drive.
 
 ## Troubleshooting Common Issues
 
 ### Device won't power on
 
-Check the USB-C connection at both the harness tail and the comma 4. A loose fit is the most common cause. Also verify the harness connectors are fully seated at the camera module.
+Park safely, turn the car off and check that the OBD-C cable is fully seated at both ends. Compare the harness connections with the [setup guide](https://comma.ai/setup).
 
-### Camera not detected error
+### Camera warning or calibration error
 
-Power off the device, disconnect and reconnect the harness connectors, and power back on. If the error persists, try reseating the harness at the factory camera connector — the release tab must be fully engaged.
+Leave assistance off. While parked, check the windshield for obstructions and make sure the mount is secure. Follow the device's instructions for any calibration error. If a warning persists, contact [comma support](https://comma.ai/support).
 
 ### Lane centering feels jerky
 
-This is normal during and shortly after calibration. If it persists after 30+ miles, verify the mount hasn't shifted and the windshield is clean in the camera's field of view.
+Take control immediately and disengage. Once safely parked, check the mount and camera view. If you can't identify and resolve the problem, leave openpilot off and get help before trying again.
 
-> **Ready to find your Corolla?** The [PilotCompatible vehicle finder](/) lists every supported Corolla model year with the exact harness required. Filter by make, set Toyota, and cross-reference with marketplace listings to find one near you.
-
-​
+> Still shopping? Compare the Corolla entries in the [PilotCompatible vehicle finder](/) and check the year and body style against the seller's paperwork.

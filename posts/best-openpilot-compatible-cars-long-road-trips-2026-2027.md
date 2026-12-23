@@ -10,7 +10,7 @@ A good road-trip car earns its place over a long day: the seat still feels comfo
 
 Our **best overall pick is the Honda CR-V Hybrid**, with the Toyota Highlander Hybrid taking the family SUV category and the Hyundai Ioniq 5 leading our EV shortlist. But different trips call for different cars, and a highway-focused minivan has different strengths from a compact sedan.
 
-**Compatibility checked October 23, 2026:** every vehicle and model-year range recommended below appears on [comma's current compatibility list](https://comma.ai/vehicles), which displays an October 6, 2026 update date. This guide covers cars to buy and use for trips in **2026 and 2027**, including supported used models. The CR-V Hybrid's listed range actually extends through the **2027 model year**; the other recommendations stay within their individually verified years. All picks refer to US-market vehicles.
+**Compatibility checked December 22, 2026.** These US picks appear on [comma's December 5 compatibility chart](https://comma.ai/vehicles). The years in the title refer to when you're planning your trips. Only the CR-V Hybrid has a 2027 model year on that chart, and there's a difference between comma's lists worth checking before you buy.
 
 The rankings weigh passenger space, trip logistics, efficiency, and published openpilot support. Seat comfort and cabin noise are personal enough that a sustained highway test drive should still decide the purchase.
 
@@ -18,9 +18,9 @@ The rankings weigh passenger space, trip logistics, efficiency, and published op
 
 ## Quick Comparison: The Best Cars for Different Trips
 
-| Category | Our pick | Verified model years | Required package or key limitation |
+| Category | Our pick | Model years on our shortlist | Required package or key limitation |
 | --- | --- | --- | --- |
-| Best overall; best new 2026 or 2027 option | Honda CR-V Hybrid | 2023–2027 | All trims |
+| Best overall | Honda CR-V Hybrid | 2023–2027 | All trims. Confirm 2027 release support before buying |
 | Best family SUV | Toyota Highlander Hybrid | 2020–2023 | All trims |
 | Best minivan for highway-heavy trips | Honda Odyssey | 2021–2026 | All trims; lane centering above 43 mph |
 | Best efficient sedan | Toyota Camry Hybrid | 2021–2024 | All trims |
@@ -29,13 +29,13 @@ The rankings weigh passenger space, trip logistics, efficiency, and published op
 | Best EV for passenger comfort | Hyundai Ioniq 5 | 2022–2024 | Highway Driving Assist or Highway Driving Assist II; match the harness |
 | Best EV alternative | Kia EV6 | 2022–2024 | Highway Driving Assist or Highway Driving Assist II; match the harness |
 
-Sources: [comma compatibility chart](https://comma.ai/vehicles) and [openpilot's supported-car table and footnotes](https://docs.comma.ai/CARS/). “All trims” applies only within the stated years and market.
+Sources: [comma compatibility chart](https://comma.ai/vehicles) and [openpilot's supported-car table and footnotes](https://docs.comma.ai/cars/). “All trims” applies only within the stated years and market.
 
 ## What Matters About openpilot on a Long Trip?
 
 Start with the difference between **lane centering** and **adaptive cruise control**. The first helps steer within the lane; the second manages speed and following distance. A compatible car can have useful highway steering assistance while retaining factory control of acceleration and braking.
 
-The [supported-car documentation](https://docs.comma.ai/CARS/) distinguishes factory ACC from openpilot longitudinal control. Some vehicles offer alpha longitudinal control through a toggle on development branches. Compatibility alone does not mean every advertised or experimental feature is available on the standard software release.
+The [supported-car documentation](https://docs.comma.ai/cars/) distinguishes factory ACC from openpilot longitudinal control. Some vehicles offer alpha longitudinal control through a toggle on development branches. Compatibility alone does not mean every advertised or experimental feature is available on the standard software release.
 
 For road trips, check three things before comparing upholstery or infotainment:
 
@@ -51,13 +51,13 @@ openpilot remains driver assistance. You must watch the road, supervise steering
 
 The **CR-V Hybrid** is our first stop for someone who wants one car for everyday use and an annual cross-country vacation. Its crossover layout suits passengers and luggage, while a conventional hybrid powertrain keeps the trip organized around ordinary fuel stops.
 
-It is also the clearest option here for someone specifically shopping for a **new 2026 or 2027 vehicle**. The current comma chart explicitly includes both years in the CR-V Hybrid entry. Confirm that you are checking the hybrid entry when comparing listings.
+Shopping for a 2027? [Comma's Honda chart](https://comma.ai/vehicles#honda) and [vehicle integration list](https://github.com/commaai/opendbc/blob/master/docs/CARS.md) include the **2027 CR-V Hybrid**. The [openpilot 1.0 table](https://github.com/commaai/openpilot/blob/v1.0/docs/CARS.md) ends at 2026. Confirm your exact 2027 hybrid with [comma support](https://comma.ai/support) before committing. If you're looking at the gas CR-V, the consumer chart stops at 2026.
 
 For a useful efficiency reference, Honda rates the **2026 Sport Hybrid with front-wheel drive at 36 mpg highway**. The AWD version is rated at 34 mpg highway, while the TrailSport Hybrid is rated at 33. That makes drivetrain and trim worth comparing if most of your mileage will be on the interstate. These are EPA ratings, and actual results vary. [Honda's 2026 specifications and fuel-economy table](https://hondanews.com/en-US/releases/rugged-electrified-and-refreshed-best-selling-honda-cr-v-gains-new-trailsport-hybrid-trim-and-more-standard-tech-as-2026-lineup-arriving-in-dealers-now)
 
 **Best fit:** couples and smaller families who want a practical hybrid without planning charging stops.
 
-**Before buying:** try your actual luggage and child seats, and verify the entry again immediately before ordering the comma hardware. Buying a listed 2027 car is different from assuming future model years will inherit support.
+**Before buying:** try your actual luggage and child seats. The CR-V Hybrid keeps Honda's adaptive cruise control, so pay attention to how it follows traffic on your test drive.
 
 ## Best for Families: 2020–2023 Toyota Highlander Hybrid
 
@@ -75,7 +75,7 @@ For a larger family, the **Odyssey** deserves a place ahead of many SUVs on the 
 
 There is a significant openpilot qualification: **comma lists lane centering above 43 mph** for these years. That threshold describes steering assistance, rather than the minimum speed for ACC. It makes the Odyssey a better match for long stretches of highway than for someone whose main goal is steering assistance in slow traffic.
 
-The documentation also warns that enabling **alpha longitudinal control disables Honda's CMBS functions, including automatic emergency braking and forward collision warning**. Review that tradeoff before changing software modes. [Odyssey support and footnotes](https://docs.comma.ai/CARS/)
+The documentation also warns that enabling **alpha longitudinal control disables Honda's CMBS functions, including automatic emergency braking and forward collision warning**. Review that tradeoff before changing software modes. [Odyssey support and footnotes](https://docs.comma.ai/cars/)
 
 **Best fit:** families whose passenger access and luggage needs outweigh the desire for low-speed lane centering.
 
@@ -119,7 +119,7 @@ For EV road trips, the charging itinerary deserves as much attention as the driv
 
 ### Best for Passenger Comfort: Hyundai Ioniq 5
 
-The **Ioniq 5** is our first EV to test for a passenger-focused trip. Its long wheelbase and sliding rear seats make cabin flexibility a particular reason to put it on the shortlist. Check the rear-seat position, cabin access, and luggage area with everyone who will travel regularly. [Hyundai's Ioniq 5 cabin overview](https://www.hyundai.news/uk/models/electrified/ioniq-5/press-kit/hyundai-ioniq-5-redefines-electric-mobility-lifestyle.html)
+The **Ioniq 5** is our first EV to test for a passenger-focused trip. Try adjusting the second row with your luggage in the back. [Hyundai's US guide to the 2024 SEL](https://www.hyundaiusa.com/us/en/welcome-center/2024/ioniq-5/ioniq-5-sel-welcome-center) shows how those seats slide and recline. Check the adjustments on the specific car you're buying, especially if a tall passenger will be sitting behind the driver.
 
 The support entry splits by equipment: the **HDA II version uses a Hyundai Q harness**, while the **HDA version without HDA II uses Hyundai K**. Confirm the equipment on the car rather than guessing from its appearance. [comma's Ioniq 5 entries](https://comma.ai/vehicles)
 
@@ -135,7 +135,7 @@ For openpilot, the **HDA II version uses Hyundai P**, and the **HDA version with
 
 ## Choosing Your Car for 2026 and 2027
 
-Start with your passengers and route. For a new hybrid crossover, test the **CR-V Hybrid**. For more family seating, compare the **Highlander Hybrid** and **Odyssey**, keeping the Odyssey's steering threshold in mind. For a sedan, work upward from the **Corolla** to the **Camry Hybrid** and **ES 300h** according to space, comfort, and budget. For an EV, try both the **Ioniq 5** and **EV6** with a charging plan in hand.
+Start with your passengers and route. For a new hybrid crossover, test the **CR-V Hybrid** and confirm the model year with comma. For more family seating, compare the **Highlander Hybrid** and **Odyssey**, keeping the Odyssey's steering threshold in mind. For a sedan, work upward from the **Corolla** to the **Camry Hybrid** and **ES 300h** according to space, comfort and budget. For an EV, try both the **Ioniq 5** and **EV6** with a charging plan in hand.
 
 Before committing to any listing:
 

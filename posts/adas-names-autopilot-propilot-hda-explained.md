@@ -3,10 +3,10 @@ title: "Autopilot, Pilot Assist, ProPILOT and HDA: Why ADAS Names Are So Confusi
 date: 2026-08-02
 description: "Autopilot doesn’t mean autonomous: decode today’s confusing ADAS names, SAE levels, hands-free claims, and the features that actually matter."
 category: Buyer's Guide
-reading_time: 10 minute read
+readingTime: 10 min read
 ---
 
-Tesla has Autopilot. Volvo has Pilot Assist. Nissan has ProPILOT Assist. Hyundai and Kia have Highway Driving Assist. Ford offers BlueCruise, General Motors offers Super Cruise, and Mercedes-Benz sells something called DRIVE PILOT.
+Tesla has used the Autopilot name. Volvo has Pilot Assist. Nissan has ProPILOT Assist. Hyundai and Kia have Highway Driving Assist. Ford offers BlueCruise, General Motors offers Super Cruise, and Mercedes-Benz introduced a system called DRIVE PILOT.
 
 Those names sound as if they belong on a neat ladder—from ordinary cruise control at the bottom to a car that drives itself at the top. They do not.
 
@@ -93,7 +93,7 @@ These systems can feel more relaxing than a hands-on Level 2 system because they
 
 > **Hands-free, eyes-on is still driver assistance. Eyes-off is the beginning of conditional automation.**
 
-Mercedes-Benz DRIVE PILOT illustrates the other side of that line. Its certified Level 3 mode allows the driver to turn attention to permitted secondary activities while the system handles the driving task. In the United States, however, [DRIVE PILOT’s operating conditions](https://www.mbusa.com/en/drive-pilot) are narrow: approved freeways in California and parts of Nevada, moderate-to-heavy traffic below 40 mph, daytime, clear weather, clear lane markings and no construction zone, among other requirements. The driver must remain available to take over when requested.
+Mercedes-Benz DRIVE PILOT illustrates the other side of that line. On equipped US cars, its certified Level 3 mode allowed the driver to turn attention to permitted secondary activities under very specific conditions. The [US DRIVE PILOT manual](https://www.mbusa.com/content/mb-nafta/en_us/owners/manuals/drive-pilot.html) describes approved freeway sections, slow traffic, daytime operation and clear weather, among other requirements. The driver must remain available to take over when requested. If you’re shopping today, check the car’s equipment and [service availability](https://www.mbusa.com/en/legal-notices/drive-pilot/) before counting on that feature.
 
 So Level 3 is a genuine change in responsibility, but not permission to sleep, leave the driver’s seat or assume the car can drive everywhere.
 
@@ -135,4 +135,4 @@ That translation strips away the branding and exposes the actual contract betwee
 
 The best ADAS is not the one with the boldest name or the highest-sounding number. It is the one whose capabilities fit your roads, whose limits are obvious, whose driver monitoring is robust and whose behavior you understand before you switch it on.
 
-> **Shopping for an openpilot-compatible car?** The [PilotCompatible vehicle finder](/) lists all 333+ supported models with harness details, trim requirements, and direct links to marketplace listings. Filter by make, year, or capability to find the right match.
+> **Shopping for an openpilot-compatible car?** Use the [PilotCompatible vehicle finder](/) to compare US model years, factory equipment and harnesses, then search listings near you.

@@ -4,12 +4,11 @@ date: 2026-05-05T10:36:00.000-05:00
 description: Some of the best used openpilot-friendly cars to shop for in 2026,
   broken down by body type and budget
 category: Guide
-readingTime: 8 min read
+readingTime: 11 min read
 ---
 If you are shopping for a used car specifically to run **openpilot**, the best choice is not always the newest car or the car with the flashiest factory driver-assist system. The sweet spot is usually a car that is already well-supported, easy to find used, and equipped with the right factory safety package.
 
-As of May 2026, comma’s official supported-cars list says openpilot supports **333 vehicles**, and comma describes a supported vehicle as one that “just works” when you install a comma device. That said, compatibility can depend on year, trim, market, and factory options, so always verify the exact year and package before buying.\
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+**Updated December 22, 2026.** We checked these US picks against [comma’s vehicle chart](https://comma.ai/vehicles) and [supported-car table](https://docs.comma.ai/cars/). The Kelley Blue Book figures are 2026 examples to help you set a budget. Compare mileage, options and condition on the actual cars near you.
 
 Below are some of the best used openpilot-friendly cars to shop for in 2026, broken down by body type with a lower-budget and higher-budget pick for each.
 
@@ -24,7 +23,7 @@ Below are some of the best used openpilot-friendly cars to shop for in 2026, bro
 | Compact SUV               | 2019–2021 Toyota RAV4 Hybrid     | 2023–2026 Honda CR-V / CR-V Hybrid |
 | 3-row SUV / family hauler | 2020–2022 Hyundai Palisade       | 2021–2026 Honda Odyssey            |
 | Pickup / utility          | 2022–2024 Ford Maverick          | 2022–2024 Ford Maverick Hybrid     |
-| EV                        | 2022–2023 Chevy Bolt EUV Premier | 2022–2024 Hyundai Ioniq 5          |
+| EV | 2022–2023 Chevy Bolt EUV Premier without Super Cruise | 2022–2024 Hyundai Ioniq 5 with HDA or HDA II |
 
 - - -
 
@@ -33,12 +32,12 @@ Below are some of the best used openpilot-friendly cars to shop for in 2026, bro
 Before getting into the picks, here are the rules I would use when shopping:
 
 1. **Confirm the exact year and trim on comma’s supported-cars page.** Do not assume a similar year works.
-2. **Prioritize full-speed adaptive cruise control.** Stop-and-go support makes a big difference in traffic.
-3. **Avoid unsupported Toyota Security Gateway models.** comma’s docs specifically note that some newer Toyota models, including Toyota RAV4 Prime 2021+, Sienna 2021+, Venza 2021+, Highlander 2024+, Corolla Cross 2022+ US models, Camry 2025+, and others are not yet supported due to Toyota’s newer message authentication method.
-4. **Budget for the comma device and harness.** A cheap car is not really cheap if you forget to include the hardware cost.
+2. **Check who controls speed.** The ACC column tells you whether you get factory adaptive cruise or openpilot speed control. “openpilot available” with footnote 1 means the regular release keeps factory ACC. Check automatic resume separately from the minimum speeds for acceleration and lane centering.
+3. **Watch for custom installations.** The 2021–2023 RAV4 Prime and 2021–2026 Sienna are marked Custom in [comma’s integration guide](https://github.com/commaai/opendbc/blob/master/docs/CARS.md). Neither works out of the box on the regular release.
+4. **Budget for the device.** A new [comma four](https://comma.ai/shop/comma-four) is $999 with a harness included.
 5. **Check the windshield and camera area.** Prior glass replacement, tint, or sensor/camera issues can complicate install and performance.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 - - -
 
@@ -46,14 +45,14 @@ Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
 
 ## Lower-Budget Pick: 2020–2022 Toyota Corolla
 
-The **2020–2022 Toyota Corolla** is one of the easiest used openpilot recommendations because it is affordable, reliable, efficient, and officially listed as supported for all trims in those years. comma’s docs list the 2020–2022 Corolla as supported with openpilot, 0 mph ACC minimum, and 0 mph resume from stop, which is exactly what most buyers want for commuting.
+The **2020–2022 Toyota Corolla** is one of the easiest used openpilot recommendations. All sedan trims qualify, with openpilot controlling speed, all-speed lane centering and automatic resume from a stop. That's exactly what most buyers want for commuting.
 
-Used prices are also still reasonable. Kelley Blue Book lists 2020 Corolla pricing starting around **$14,500** for a Corolla L sedan and around **$16,200** for an SE sedan, with higher trims costing more.
+For a starting point, Kelley Blue Book put a 2020 Corolla L sedan at about **$13,100** in Atlanta (ZIP code 30301). Even that base trim works with the Toyota A harness.
 
-Sources:  
+Sources:
 
-* [comma.ai Supported Cars](https://docs.comma.ai/CARS/)  
-* [Kelley Blue Book: 2020 Toyota Corolla](https://www.kbb.com/toyota/corolla/2020/)
+* [comma.ai Supported Cars](https://docs.comma.ai/cars/)
+* [Kelley Blue Book’s 2020 Corolla L](https://www.kbb.com/toyota/corolla/2020/l-sedan-4d/)
 
 ### Why it is a good pick
 
@@ -67,9 +66,9 @@ Make sure you are looking at a supported 2020–2022 Corolla, not a newer unsupp
 
 ## Higher-Budget Pick: 2021–2022 Toyota Corolla Hybrid
 
-The **Corolla Hybrid** gives you many of the same openpilot benefits as the standard Corolla, but with better fuel economy and a calmer commuter personality. comma lists the 2020–2022 Corolla Hybrid as supported, with 0 mph ACC minimum and 0 mph resume from stop.
+The **Corolla Hybrid** gives you many of the same benefits as the standard Corolla, but with better fuel economy and a calmer commuter personality. All 2020–2022 hybrids qualify, with openpilot speed control and automatic resume. Include 2020 in your search if you find a good one.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -85,9 +84,9 @@ Used hybrid pricing can stay stubbornly high. Compare it against a Camry Hybrid 
 
 ## Lower-Budget Pick: 2020–2023 Hyundai Sonata
 
-The **2020–2023 Hyundai Sonata** is a strong openpilot pick if you want more comfort and space than a Corolla without jumping into luxury pricing. comma lists the 2020–2023 Sonata as supported with openpilot available, 0 mph ACC minimum, and 0 mph resume from stop. The Sonata Hybrid from 2020–2023 is also listed.
+The **2020–2023 Hyundai Sonata** is a strong openpilot pick if you want more comfort and space than a Corolla without jumping into luxury pricing. The Sonata and Sonata Hybrid both offer all-speed lane centering and automatic resume with factory ACC on the standard release.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -101,14 +100,14 @@ Trim and package details matter. Confirm the exact car is supported and has the 
 
 ## Higher-Budget Pick: 2021–2024 Toyota Camry Hybrid
 
-For a more proven long-term ownership choice, the **2021–2024 Toyota Camry Hybrid** is one of the best all-around openpilot-friendly sedans. comma lists the 2021–2024 Camry and Camry Hybrid as supported with openpilot, 0 mph ACC minimum, and 0 mph resume from stop.
+For a long-term commuter, the **2021–2024 Toyota Camry Hybrid** is one of my favorite all-around openpilot sedans. All trims get openpilot speed control and automatic resume. If you're cross-shopping the gas Camry, check the equipment closely. Some four-cylinder L, LE and SE cars lack full-speed radar cruise, and comma flags a 28 mph cutoff on those cars.
 
-Kelley Blue Book lists 2021 Camry pricing starting around **$19,050** for the LE sedan and around **$19,800** for the SE, with higher trims costing more.
+Kelley Blue Book put the 2021 **Camry Hybrid** LE around **$19,650** and the Hybrid SE around **$20,800**.
 
-Sources:  
+Sources:
 
-* [comma.ai Supported Cars](https://docs.comma.ai/CARS/)  
-* [Kelley Blue Book: 2021 Toyota Camry](https://www.kbb.com/toyota/camry/2021/)
+* [comma.ai Supported Cars](https://docs.comma.ai/cars/)
+* [Kelley Blue Book’s 2021 Toyota Camry Hybrid](https://www.kbb.com/toyota/camry-hybrid/2021/)
 
 ### Why it is a good pick
 
@@ -124,9 +123,9 @@ Avoid assuming the newest Camry is better for openpilot. comma’s docs specific
 
 ## Lower-Budget Pick: 2019–2021 Toyota RAV4 Hybrid
 
-The **2019–2021 Toyota RAV4 Hybrid** is a great pick if you want an efficient crossover with strong resale value and good openpilot compatibility. comma lists the 2019–2021 RAV4 Hybrid as supported with openpilot, 0 mph ACC minimum, and 0 mph resume from stop.
+The **2019–2021 Toyota RAV4 Hybrid** is a great pick if you want an efficient crossover with strong resale value. You get openpilot speed control and automatic resume from a stop.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -134,24 +133,24 @@ It hits the sweet spot for many buyers: hybrid efficiency, SUV practicality, Toy
 
 ### What to watch for
 
-Be careful with nearby model years. The regular RAV4 is listed for 2022 and 2023–2025 with openpilot available, but the RAV4 Prime 2021+ is specifically listed as not yet supported due to Toyota Security.
+Be careful with nearby model years. A 2022–2025 RAV4 Hybrid keeps Toyota’s factory ACC on the regular release. The RAV4 Prime has its own [support status](https://github.com/commaai/opendbc/blob/master/docs/CARS.md). If you want [Autospeed](/blog/openpilot-1-0-what-changes-for-drivers), there’s a good reason to stick with 2019–2021 here.
 
 - - -
 
 ## Higher-Budget Pick: 2023–2026 Honda CR-V / CR-V Hybrid
 
-The newer **Honda CR-V** is one of the better higher-budget used SUV choices for openpilot shoppers. comma lists the 2023–2026 Honda CR-V and CR-V Hybrid as supported on all trims, with 0 mph ACC minimum and 0 mph resume from stop.
+The newer **Honda CR-V** is one of the better higher-budget used SUV choices for openpilot shoppers. All 2023–2026 CR-V and CR-V Hybrid trims qualify, with all-speed lane centering and factory ACC that resumes automatically.
 
-Kelley Blue Book used listings for the 2023 CR-V show many examples in the mid-to-low $30,000s for hybrid and EX-L/Sport trims, with some higher-mileage LX examples lower.
+As a shopping reference, Kelley Blue Book put the 2023 gas CR-V EX-L around **$28,200** in Atlanta (ZIP code 30301). Price the hybrid separately to see what the fuel savings would cost you up front.
 
-Sources:  
+Sources:
 
-* [comma.ai Supported Cars](https://docs.comma.ai/CARS/)  
-* [Kelley Blue Book: Used 2023 Honda CR-V Listings](https://www.kbb.com/cars-for-sale/used/2023/honda/cr-v)
+* [comma.ai Supported Cars](https://docs.comma.ai/cars/)
+* [Kelley Blue Book’s 2023 Honda CR-V EX-L](https://www.kbb.com/honda/cr-v/2023/ex-l-sport-utility-4d/)
 
 ### Why it is a good pick
 
-It is newer, roomy, efficient in hybrid form, and widely available. For a practical daily driver that can handle commuting, road trips, and family duty, this is one of the safest recommendations.
+It is newer, roomy, efficient in hybrid form, and widely available. For a practical daily driver that can handle commuting, road trips and family duty, it belongs high on the list.
 
 ### What to watch for
 
@@ -163,9 +162,9 @@ Because 2023+ CR-Vs are still relatively new, used prices may not feel like a hu
 
 ## Lower-Budget Pick: 2020–2022 Hyundai Palisade
 
-The **2020–2022 Hyundai Palisade** is a good openpilot-compatible option for people who need three rows but do not want minivan styling. comma lists the 2020–2022 Palisade as supported with openpilot available, 0 mph ACC minimum, and 0 mph resume from stop.
+The **2020–2022 Hyundai Palisade** is a good openpilot-compatible option for people who need three rows but do not want minivan styling. It has all-speed lane centering and factory ACC with automatic resume on the regular release.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -173,15 +172,17 @@ It gives you a lot of comfort and space for the money. It is a strong road-trip 
 
 ### What to watch for
 
-Confirm trim and exact support. Also compare insurance and maintenance costs against a minivan, because larger SUVs can cost more to own.
+Take your usual passengers along if you can. With the second row set up the way you’ll actually use it, try getting into the third row and loading the stroller behind it. Then take the same gear to see an Odyssey.
+
+If the school run involves half an hour of crawling along the interstate, the Palisade has an advantage here. You keep lane centering as traffic slows through 40 mph, right where the Odyssey would have handed steering back to you.
 
 - - -
 
 ## Higher-Budget Pick: 2021–2026 Honda Odyssey
 
-If you are honest about family-hauling needs, the **Honda Odyssey** may be the better buy than a 3-row SUV. comma lists the 2021–2026 Odyssey as supported with openpilot available.
+If you are honest about family-hauling needs, the **Honda Odyssey** may be the better buy than a three-row SUV. All 2021–2026 trims qualify.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -189,7 +190,7 @@ It has more usable interior space than most SUVs, easier access for passengers, 
 
 ### What to watch for
 
-comma’s listing shows 0 mph ACC minimum but a “no ACC resume from stop” threshold of 43 mph for 2021–2026 Odyssey, so verify how that behavior fits your driving expectations before buying.
+The **43 mph threshold is for lane centering**. Factory ACC can resume from a stop, but you’ll be doing the steering yourself in slow traffic. Read [Honda’s entry and footnote 5](https://docs.comma.ai/cars/) before considering any development build. Enabling alpha longitudinal control on these Odysseys disables collision mitigation functions, including automatic emergency braking and forward collision warning.
 
 - - -
 
@@ -197,9 +198,9 @@ comma’s listing shows 0 mph ACC minimum but a “no ACC resume from stop” th
 
 ## Lower-Budget Pick: 2022–2024 Ford Maverick
 
-The **Ford Maverick** is one of the most interesting openpilot-compatible used vehicles because it gives you truck utility without full-size truck cost or size. comma lists the 2022 Maverick LARIAT Luxury and 2023–2024 Maverick with Co-Pilot360 Assist as supported with openpilot, 0 mph ACC minimum, and 0 mph resume from stop.
+The **Ford Maverick** gives you truck utility without full-size truck cost. The 2022 LARIAT Luxury and 2023–2024 models with Co-Pilot360 Assist get openpilot speed control, all-speed lane centering and automatic resume.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -215,7 +216,7 @@ The package matters a lot. For 2022, comma specifically calls out **LARIAT Luxur
 
 The **Maverick Hybrid** is the one I would personally prioritize if you want a small truck and can find one at a fair price. comma lists the 2022 Maverick Hybrid LARIAT Luxury and 2023–2024 Maverick Hybrid with Co-Pilot360 Assist as supported.
 
-Source: [comma.ai Supported Cars](https://docs.comma.ai/CARS/)
+Source: [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 
 ### Why it is a good pick
 
@@ -231,35 +232,35 @@ Used Maverick Hybrids can be overpriced because demand is high. Do not overpay j
 
 ## Best Lower-Budget EV: 2022–2023 Chevrolet Bolt EUV Premier
 
-For an affordable EV with openpilot support, the **2022–2023 Chevy Bolt EUV Premier** is the standout. comma lists the 2022–2023 Bolt EUV Premier or Premier Redline, without the Super Cruise package, as supported with openpilot available.
+For an affordable EV with openpilot support, the **2022–2023 Chevy Bolt EUV Premier** is the standout. Look for Premier or Premier Redline **without Super Cruise**. It retains factory ACC on the regular release. Lane centering has a 6 mph minimum. The 3 mph minimum applies to ACC acceleration, and you’ll have to resume after a stop.
 
-Kelley Blue Book private-party values for a 2022 Bolt EUV Premier show roughly **$15,720 to $17,920** depending on condition, while current KBB used listings show many dealer examples around the high teens to low $20,000s.
+For a little perspective, [Kelley Blue Book’s September 2026 figures](https://www.kbb.com/chevrolet/bolt-euv/2022/) put a 2022 Premier at **$19,050 private party** and **$20,500 for a typical dealer purchase**. Check today’s local value with the mileage and options on the car you’re considering. A listing with Super Cruise can look like a great value for a loaded car, but it's the wrong one for this setup.
 
-Sources:  
+Sources:
 
-* [comma.ai Supported Cars](https://docs.comma.ai/CARS/)  
+* [comma.ai Supported Cars](https://docs.comma.ai/cars/)
 * [Kelley Blue Book: 2022 Chevrolet Bolt EUV Premier](https://www.kbb.com/chevrolet/bolt-euv/2022/premier-hatchback-4d/)
 
 ### Why it is a good pick
 
-It is inexpensive for an EV, practical, and efficient. If your driving is mostly local or regional, this may be the best value EV/openpilot combination.
+The [2022 EUV is EPA-rated at 247 miles](https://news.chevrolet.com/newsroom.detail.html/Pages/news/us/en/2021/feb/0214-boltev-bolteuv-specifications.html). Compared with the smaller Bolt EV, you’re trading 12 miles of range for a little over three inches of extra rear legroom. If you regularly pick up coworkers or have a tall teenager riding behind you, I’d take that deal.
 
 ### What to watch for
 
-Avoid the Super Cruise package for this pick, because comma’s supported listing specifically says Bolt EUV Premier **without Super Cruise Package**. Also check battery recall history and battery health.
+Chevy quotes up to 95 miles of range in 30 minutes of DC fast charging for the 2022 EUV. Plot the charging stops on your longest regular trip and compare them with the Ioniq 5 below. Check [open recalls by VIN](https://www.nhtsa.gov/recalls) and ask for the battery service history, including paperwork for any recall work.
 
 - - -
 
 ## Best Higher-Budget EV: 2022–2024 Hyundai Ioniq 5
 
-If you want the EV that feels more modern and road-trip capable, the **Hyundai Ioniq 5** is the better higher-budget pick. comma lists the 2022–2024 Ioniq 5 with HDA II and without HDA II as supported with openpilot available, 0 mph ACC minimum, and 0 mph resume from stop.
+If you want an EV that feels more modern and road-trip capable, the **2022–2024 Hyundai Ioniq 5** is the higher-budget pick. Look for Highway Driving Assist (HDA) or HDA II. Both entries have all-speed lane centering and automatic resume with factory ACC on the regular release.
 
-Kelley Blue Book listings for lightly used 2026 Ioniq 5 SEL examples show prices in the low-to-mid $30,000s, while older 2022–2024 used examples will generally be the more relevant openpilot-shopping target.
+For a price comparison, Kelley Blue Book put a **2022 Ioniq 5 SEL** around **$21,000**. Compare battery condition and equipment before paying more for a newer model year.
 
-Sources:  
+Sources:
 
-* [comma.ai Supported Cars](https://docs.comma.ai/CARS/)  
-* [Kelley Blue Book: Used Hyundai Ioniq 5 Listings](https://www.kbb.com/cars-for-sale/used/2026/hyundai/ioniq-5/sel)
+* [comma.ai Supported Cars](https://docs.comma.ai/cars/)
+* [Kelley Blue Book’s 2022 Hyundai Ioniq 5](https://www.kbb.com/hyundai/ioniq5/2022/)
 
 ### Why it is a good pick
 
@@ -267,7 +268,7 @@ It has fast charging, a roomy cabin, distinctive styling, and strong openpilot c
 
 ### What to watch for
 
-Confirm whether the car has HDA II or not, because comma lists different harness/connectors for Ioniq 5 with and without HDA II.
+The HDA II version uses a Hyundai Q harness. The HDA version without HDA II uses Hyundai K. Confirm which system the car has before you order.
 
 - - -
 
@@ -281,9 +282,9 @@ If I had to narrow this list down to the strongest recommendations, I would choo
 * **Best newer SUV:** 2023–2026 Honda CR-V Hybrid
 * **Best family hauler:** 2021–2026 Honda Odyssey
 * **Best small truck:** 2022–2024 Ford Maverick Hybrid
-* **Best budget EV:** 2022–2023 Chevy Bolt EUV Premier
+* **Best budget EV:** 2022–2023 Chevy Bolt EUV Premier without Super Cruise
 * **Best EV overall:** 2022–2024 Hyundai Ioniq 5
 
-For most buyers, the safest default choices are the **Toyota Corolla**, **Toyota Camry Hybrid**, **Toyota RAV4 Hybrid**, and **Hyundai Ioniq 5**. They combine strong availability, practical ownership costs, and official openpilot support.
+For most buyers, I’d start with the **Toyota Corolla**, **Toyota Camry Hybrid**, **Toyota RAV4 Hybrid** and **Hyundai Ioniq 5**. They combine availability, practical ownership costs and official openpilot support.
 
-The biggest advice: **do not buy based on model name alone.** openpilot compatibility is specific. Always check the exact year, trim, package, and connector requirements before money changes hands.
+My advice is simple. **Check more than the model name.** Confirm the exact year, trim, package, and connector requirements before money changes hands.

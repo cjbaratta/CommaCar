@@ -3,12 +3,12 @@ title: "comma.ai Launches commacare: Extended Warranty Coverage Comes to comma f
 date: "2026-05-24"
 description: "comma.ai has officially launched commacare, a new extended warranty program for comma four devices bundled with comma prime subscriptions."
 category: "News"
-reading_time: "6 min read"
+readingTime: 6 min read
 ---
 
-comma.ai has officially introduced [commacare](https://blog.comma.ai/commacare/), a new extended warranty offering for the comma four. The announcement marks the company’s first modern subscription-linked hardware protection program and adds another layer to the growing ecosystem around openpilot ownership.
+On May 19, 2026, comma.ai introduced [commacare](https://blog.comma.ai/commacare/), an extended warranty option for the comma four.
 
-The new program extends warranty coverage on the comma four to a total of **two years**, but there’s a catch: it’s only available through a qualifying **comma prime** or **prime lite** subscription.
+With commacare, a comma four can have **up to two years of warranty coverage**. There’s a catch, though. You need to sign up for **comma prime** or **prime lite** within 30 days of delivery and keep the subscription active.
 
 For a company that has historically focused heavily on open-source software and enthusiast-driven development, the move signals a continued push toward a more polished consumer ownership experience.
 
@@ -32,7 +32,7 @@ According to the official [commacare announcement](https://blog.comma.ai/commaca
   - no included cellular service
   - optional bring-your-own SIM support
 
-Existing prime lite subscribers locked in at the old $10/month pricing will reportedly keep their legacy rate unless they cancel.
+At launch, comma said existing $10/month prime lite subscribers could keep that rate until they canceled.
 
 Additional subscription details are available on the official [comma connect page](https://comma.ai/connect#what-is-commacare).
 
@@ -46,7 +46,7 @@ comma.ai says users must:
 2. Pair it with [comma connect](https://connect.comma.ai/)
 3. Sign up for comma prime or prime lite within 30 days of delivery
 
-There is also a temporary grace period for existing comma four owners. Devices delivered earlier can still become eligible if subscribed before **June 18, 2026**.
+**December 2026 update** — The launch grace period for existing owners ended June 18, 2026. If you’re buying a comma four today, the [current warranty terms](https://comma.ai/support/warranty) give you 30 days from delivery to start your subscription.
 
 Coverage status appears directly inside comma connect with a dedicated commacare badge.
 
@@ -63,133 +63,67 @@ Coverage mirrors the standard warranty and applies only to hardware defects. It 
 - Accidental damage
 - User-caused repair damage
 
-Importantly, canceling the associated subscription immediately ends commacare coverage, and it cannot later be resumed. Details regarding prime cancellation and subscription behavior are outlined on the official [comma support page](https://comma.ai/support).
-
-That detail has become one of the most discussed parts of the announcement.
+Canceling the subscription ends commacare immediately, and the extension cannot be resumed. Any time left on the [standard one-year warranty](https://comma.ai/support/warranty) still applies.
 
 ---
 
-## Community Reaction: Mixed but Passionate
+## Is the Extra Year Worth It?
 
-As expected for a major comma.ai policy change, reactions from the openpilot community were immediate and varied.
+If you already pay for prime because you use LTE and keep a year of drives online, the warranty extension is a nice bonus. For someone who only wants the coverage, the math looks different.
 
-The largest discussion appeared on Reddit’s [r/Comma_ai thread covering the announcement](https://www.reddit.com/r/Comma_ai/comments/1ti1lkt/introducing_commacare_an_extended_warranty_for/).
+At the announced US rates, 12 paid months of prime lite cost **$168**. The same stretch on prime costs **$288**. Those subscriptions include other features, and you have to start during the first month of ownership to qualify. You can’t simply wait until the original warranty is about to expire and buy 12 months of Lite.
 
----
+### What You'd Actually Pay Over Two Years
 
-### Positive Reactions
+The [comma four comes with a free month of prime](https://comma.ai/shop/comma-four). Say you enroll at delivery, get that first month free and keep continuous coverage for the next 23 months. Here's how the two plans work out at today's US rates, before tax.
 
-Some users welcomed the move as a sign that comma.ai is maturing operationally and taking hardware reliability more seriously.
+| Plan for the paid months | Monthly bill | 23 paid months |
+|---|---:|---:|
+| prime lite | $14 | $322 |
+| comma prime | $24 | $552 |
 
-A few buyers noted that the inclusion of LTE, cloud features, and warranty protection together makes the full prime subscription easier to justify.
+The US trial rolls into the $24 plan by default. If you want Lite, use the **switch plans** option in [Prime Settings](https://comma.ai/connect) and confirm the new rate and commacare badge. Canceling and signing up again would cost you the extension.
 
-Others appreciated that existing subscribers were grandfathered into older pricing.
+That $230 difference buys you cellular service. If you already have a spare data plan you can use with Lite, check what adding the SIM would actually cost you. Both plans include the same warranty extension.
 
----
+There's another question worth asking before you sign up. How often do you go back and watch a drive? [Free connect](https://comma.ai/connect) keeps uploaded recordings for three days. With a subscription you can pull up a drive from last summer for up to a year. Paid features also include live GPS tracking and camera streaming when the device is connected.
 
-### Concerns About Subscription Lock-In
+If you rarely open connect and you're happy using Wi-Fi, $322 is a fair chunk of change to spend just for the chance you'll need a hardware repair in year two.
 
-The biggest criticism centered around the fact that commacare is **subscription-bound** rather than a standalone purchase.
+### What Happens If You Cancel?
 
-Several users argued that:
+Say you pair a new comma four, sign up right away and then cancel six months later. Your standard warranty still runs through the rest of the first year. Sign up for prime again the following summer and you can use the subscription features again, but the warranty extension won’t come back.
 
-- a one-time extended warranty option would be preferable
-- the effective cost feels high over two years
-- warranty protection should not disappear if cloud services are canceled
-
-One Reddit commenter summarized the sentiment bluntly:
-
-> “Offer a 3-year warranty for $99 at the point of sale and I'm in.”
-
-Others questioned whether the short extension period implied concerns about long-term hardware durability.
+That’s the detail worth remembering if you usually turn a service on for road-trip season and cancel it once you’re home.
 
 ---
 
-### Hardware Reliability Discussion Reignited
+## What If Something Goes Wrong?
 
-The announcement also reopened long-running discussions around historical reliability of older comma hardware generations.
+Imagine your comma four keeps restarting 16 months after delivery. If your commacare badge is still active, you can ask comma to investigate a possible hardware defect. A cracked screen from dropping it in the driveway is a different story, even if it happened in the first month.
 
-Some users shared stories of:
-- failed screens
-- camera issues
-- dead-on-arrival devices
-- post-warranty failures
+[Comma's warranty page](https://comma.ai/support/warranty) lays out what the support team needs. Check the common fixes first, then gather your order and device details, a description of what happened and a list of the troubleshooting you've already done. Include photos or video and a link to a drive recorded on stock openpilot where the issue showed up, if you have one.
 
-However, comma.ai staff pushed back on the narrative that failures are common.
+One expense to keep in mind is shipping. You pay to send the device back. Comma pays to send a repair or replacement out to you, and you're responsible for any applicable duties and taxes.
 
-In the Reddit thread, comma.ai representative Adeeb Shihadeh stated that the comma four has been the company’s most reliable hardware yet, claiming:
-
-- comma two: ~26% RMA rate
-- comma three: ~11%
-- comma 3X: ~5%
-- comma four: ~0.7%
-
-The company says only 47 out of more than 7,100 comma four units shipped have required RMAs so far.
-
-If accurate, those numbers represent a dramatic reliability improvement over previous generations.
+**Shopping used?** The remaining standard one-year warranty can transfer if you have the original order number and email address. Get those from the seller and ask comma about the extension separately before paying extra for a listing that mentions commacare.
 
 ---
 
 ## Why This Matters for the openpilot Ecosystem
 
-The launch of commacare is significant beyond just warranty coverage.
+For years, the appeal of openpilot has been simple. Buy the hardware, install it in a compatible car and use the open-source software without a monthly bill. [That part still holds](https://comma.ai/setup).
 
-It represents another step in comma.ai’s gradual shift from:
-- enthusiast hardware startup
-toward:
-- polished consumer platform provider
+What’s changed is the decision you make in the first month. You used to be able to give the cloud features a try and decide later whether you missed them. Now that decision affects how long your hardware is covered, too.
 
-Historically, openpilot users accepted a degree of tinkering, DIY troubleshooting, and hardware risk as part of the experience. But with:
-- improved hardware design
-- better manufacturing consistency
-- LTE-enabled cloud services
-- subscription offerings
-- streamlined onboarding
+It's tempting to look at repair stories from comma two or 3X owners and try to put odds on needing that extra year. To make that comparison useful, you'd want to know how many comma fours have actually made it into year two and how many of those had a covered defect. A handful of forum posts won't tell you either one.
 
-…the ecosystem is becoming increasingly accessible to mainstream drivers.
-
-That could matter tremendously as the driver-assistance market becomes more competitive and new openpilot-adjacent hardware alternatives continue appearing.
-
----
-
-## The Bigger Strategic Picture
-
-There’s also a business reality behind the move.
-
-Recurring subscription revenue provides:
-- more predictable operational income
-- better support sustainability
-- easier forecasting for warranty liabilities
-- infrastructure funding for cloud services and LTE
-
-At the same time, tying warranty protection to subscriptions creates ongoing tension with the enthusiast audience that originally helped grow openpilot.
-
-The balance between:
-- consumer-friendly services
-and
-- enthusiast-friendly openness
-
-continues to be one of the most fascinating aspects of the comma.ai ecosystem.
-
----
+For someone who already uses live tracking or digs through old drives, the decision is a lot easier. You're getting more out of a subscription you'd likely keep anyway.
 
 ## Final Thoughts
 
-commacare is ultimately a relatively simple product:
-an extended warranty bundled into comma.ai subscriptions.
+If you’re buying a comma four, put the delivery date on your calendar. Pair the device, look at the [two plans](https://comma.ai/connect) and check for the commacare badge if you decide to subscribe.
 
-But the announcement says a lot about where comma.ai is heading.
+Already own a comma two, three or 3X? The [launch announcement](https://blog.comma.ai/commacare/) covers the comma four only. Check your device’s warranty separately before paying for a plan.
 
-The company appears increasingly focused on:
-- reliability
-- operational maturity
-- mainstream usability
-- recurring services
-
-Whether the community embraces subscription-linked hardware protection long term remains to be seen, but one thing is clear:
-
-comma.ai is no longer operating purely like a scrappy open-source hardware experiment.
-
-It’s evolving into a full-fledged consumer platform.
-
-> **Shopping for an openpilot-compatible car?** The [PilotCompatible vehicle finder](/) lists all 333+ supported models with harness details, trim requirements, and direct links to marketplace listings. Filter by make, year, or capability to find the right match.
+> **Shopping for an openpilot-compatible car?** Use the [PilotCompatible vehicle finder](/) to compare US model years, factory equipment and harnesses, then search listings near you.

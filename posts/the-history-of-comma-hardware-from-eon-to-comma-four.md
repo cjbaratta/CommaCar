@@ -2,7 +2,7 @@
 title: "The History of comma Hardware: From EON to comma four"
 category: Guide
 date: "2026-05-07T05:00:00.000Z"
-readingTime: 10 min
+readingTime: 7 min read
 description: A look through the hardware evolution of Comma AI devices
 ---
 Over the last decade, comma.ai has gone from a tiny startup experimenting with smartphone-based driver assistance to one of the most influential names in the open-source ADAS world. Their hardware evolution mirrors the growth of openpilot itself: better cameras, more compute, wider car compatibility, and increasingly refined user experiences.
@@ -13,23 +13,13 @@ Today, the latest device — the comma four — represents the company’s most 
 
 # The Beginning: EON DevKit
 
-The original comma hardware was the **EON DevKit**, released around 2016. At the time, comma’s approach was radically different from traditional automotive suppliers.
+It’s easy to mix up the first public release of openpilot in 2016 with the hardware that followed. Comma [announced the EON Dashcam DevKit](https://blog.comma.ai/announcing-the-eon-dashcam-devkit/) on **October 19, 2017**.
 
-Instead of designing a fully custom automotive computer from scratch, the EON combined:
-- An Android smartphone
-- A custom CAN interface (“Panda”)
-- openpilot software
-- Windshield mounting hardware
+At the time, comma’s approach was radically different from that of traditional automotive suppliers. The EON put an Android-based device on your windshield and ran chffrplus, comma’s dashcam software. A separate panda connected over USB to log information from the car.
 
-The goal was simple: use commodity mobile hardware and machine learning to create a driver assistance system that could rival OEM lane centering systems.
+That distinction matters if you’re looking back at old photos. The phone on the windshield was only part of the setup. The panda gave it a way to talk to the car, and the software kept evolving. [openpilot 0.5](https://github.com/commaai/openpilot/blob/v1.0/RELEASES.md) added a driver monitoring beta in July 2018.
 
-Capabilities at the time included:
-- Adaptive cruise control integration
-- Lane centering
-- Basic highway autonomy
-- Driver monitoring through the interior camera
-
-Compared to today’s systems, the EON was primitive, but it proved something important: modern smartphones already had enough compute and sensor capability to run advanced driver assistance software.
+For an enthusiast, the exciting part was seeing just how much a smartphone could do with the right software and a connection to the car.
 
 This laid the foundation for everything that followed.
 
@@ -37,45 +27,28 @@ This laid the foundation for everything that followed.
 
 # comma two: The First Mainstream Device
 
-Released in 2019, the comma two was the first device that felt like a true consumer product rather than a developer kit.
+By January 2020, the [openpilot 0.7.1 release notes](https://github.com/commaai/openpilot/blob/v1.0/RELEASES.md) listed support for the comma two. This was the generation that started to feel like a consumer product. [Comma’s own account of that January](https://blog.comma.ai/a-2020-theme-quality/) gives a sense of how quickly things were changing.
 
-Major improvements included:
-- Integrated hardware instead of modified smartphones
-- Better thermals
-- Improved reliability
-- Wider vehicle compatibility
-- Simplified installation
-
-The comma two helped openpilot grow dramatically in popularity. For many users, it became a significantly better lane-centering experience than the stock systems offered by manufacturers.
-
-However, the hardware still had limitations:
-- Limited compute headroom
-- Thermal throttling in hot climates
-- Lower quality cameras
-- Less sophisticated driver monitoring
-
-As openpilot models became more advanced, the comma two eventually began reaching its limits.
+The comma two also showed just how hard it was to build hardware that could spend its life on a windshield. Heat, camera performance and reliability all mattered as much as the software. Comma later [wrote about the cost of returns](https://blog.comma.ai/ready-for-growth/) and what it wanted to improve.
 
 ---
 
 # comma three: A Major Leap Forward
 
-The comma three marked a massive redesign and became the foundation for modern openpilot hardware.
+In [July 2021](https://blog.comma.ai/comma-three-press-release/), the comma three marked a massive redesign and became the foundation for modern openpilot hardware.
 
 Key upgrades included:
 - Triple-camera system
-- Wide road-facing cameras
+- Wide and narrow road-facing cameras
 - Dedicated driver monitoring camera
 - Dramatically improved thermals
 - Much faster compute
 - Higher quality OLED display
 - Improved GPS and sensors
 
-The triple-camera setup was especially important. It gave openpilot:
-- Better depth perception
-- Wider environmental awareness
-- Improved performance in curves and merges
-- Better low-light driving
+The triple-camera setup was especially important. One road camera could take in a wide view while the other looked farther down the road. The interior camera gave the driver monitoring system a better view of the person behind the wheel.
+
+Think about the view coming out of a tunnel on a bright afternoon. The road ahead is in direct sunlight while the pavement right in front of you is still in shadow. Comma’s [launch specs](https://blog.comma.ai/comma-three-press-release/) put the 1080p cameras at over 120 dB of dynamic range, allowing them to pick up detail in both parts of that scene. Inside the car, a pair of infrared LEDs helped the driver-facing camera see you at night.
 
 This generation also pushed openpilot further into “end-to-end” machine learning driving models.
 
@@ -85,32 +58,27 @@ For many enthusiasts, the comma three was the first device that felt genuinely f
 
 # comma 3X: Refinement and CAN FD Support
 
-In 2023, comma released the comma 3X as a refined version of the comma three.
+In 2023, comma released the [comma 3X](https://blog.comma.ai/comma3X/) as a refinement of the comma three. It kept the same triple-camera system and compute performance, lowered the price and added built-in CAN FD support through an upgraded panda.
 
-The comma 3X kept much of the same core architecture but improved:
-- Manufacturing reliability
-- Camera sensors
-- Compatibility with newer vehicles
-- CAN FD support for modern cars
-- Power efficiency
+That last change was easy to miss on a spec sheet. For drivers buying a newer car that used CAN FD, it could save them the trouble of adding a separate interface.
 
 Important specs included:
 - Snapdragon 845
 - 6-inch OLED display
 - 128GB storage
 - 360° vision system
-- Upgraded HDR cameras
+- 140 dB HDR cameras
 - Integrated Red Panda CAN interface
 
-This generation dramatically expanded support for newer Hyundai, Kia, Honda, GM, Volkswagen, and other modern vehicles that use newer CAN FD communication systems.
+If you’ve ever wondered what a “panda” is doing on that list, it’s the part that talks to the car. Comma put the same STM32H7 microcontroller used in the standalone red panda inside the 3X. This is why two devices with the same Snapdragon processor and nearly identical screens could have different vehicle compatibility.
 
-comma also emphasized reliability and in-house manufacturing with the 3X generation.
+There was a nice bit of housekeeping under the hood, too. On the three, the panda shared a USB connection with the cellular modem. On the 3X it got its own dedicated connection to the Snapdragon over SPI. The redesign cut down on parts and reduced power draw while parked.
 
 ---
 
 # comma four: The Current Generation
 
-The newest device, the comma four, launched in late 2025 and represents comma’s most mature hardware platform so far.
+The [comma four launched in November 2025](https://blog.comma.ai/comma-four/) and represents comma’s most compact openpilot device to date.
 
 Interestingly, comma focused less on raw compute increases and more on:
 - Miniaturization
@@ -130,31 +98,21 @@ Key improvements include:
 - Simplified onboarding
 - Refined thermal behavior
 
-comma also redesigned the interface to make openpilot feel more approachable to non-enthusiasts.
+Side by side, the first thing you’d notice is the jump from a 6-inch screen on the 3X to **1.9 inches** on the four. The three cameras fit within the footprint of that little screen, with the computer tucked up behind the mirror. Comma turned the speaker toward the cabin so alerts would be easier to hear.
 
-The device currently supports over 325 vehicles through openpilot compatibility.
+The changes were just as dramatic back at the [San Diego factory](https://blog.comma.ai/comma-four/). Comma says it builds the four with 60% as many parts and half as many assembly steps as the 3X.
 
-At launch, the comma four retailed for $999, with upgrade trade-in programs available for existing users.
+At launch, the comma four retailed for $999, with a trade-in program for existing users. The [current order page](https://comma.ai/shop/comma-four) includes a car harness at that price.
 
 ---
 
 # What openpilot Can Actually Do
 
-Across modern hardware generations, openpilot capabilities generally include:
-- Highway lane centering
-- Adaptive cruise control integration
-- Stop-and-go traffic handling
-- Driver monitoring
-- Automatic lane changes (on supported setups)
-- Traffic light and stop sign handling in Experimental Mode
-- End-to-end neural network driving models
+The hardware is only half the story. Look at two Toyota RAV4s parked next to each other, one from 2021 and the other from 2022. Put a comma four in each, and both can help center the car in its lane. Only the 2021 lets openpilot manage speed on the regular release. The 2022 keeps Toyota’s adaptive cruise control.
 
-Depending on the vehicle, openpilot can feel dramatically smoother and more confident than factory ADAS systems.
+With [openpilot 1.0](/blog/openpilot-1-0-what-changes-for-drivers), the speed planning that used to live in Experimental Mode became **Autospeed**. On eligible cars it can slow for a bend or respond to a red light. Low-speed steering and automatic resume still depend on [the specific car](https://docs.comma.ai/cars/).
 
-However, it is important to remember:
-- openpilot is still a Level 2 driver assistance system
-- The driver must remain attentive
-- Hands-free operation legality varies by region and vehicle
+Driver monitoring is part of the package, too. You're still responsible for watching the road and taking over when needed. For a lane change, you check the blind spot and decide when it's safe to signal and nudge the wheel. [Comma’s limitations guide](https://github.com/commaai/openpilot/blob/v1.0/docs/LIMITATIONS.md) explains what the system can miss.
 
 ---
 
@@ -168,28 +126,21 @@ The good news is that comma has historically supported older hardware for fairly
 
 ### comma two
 
-The comma two is effectively legacy hardware at this point. Modern openpilot versions eventually outgrew its compute and thermal limitations.
-
-Most users have moved to newer hardware generations.
+Treat the comma two as legacy hardware if you’re shopping secondhand. Check which software the device can run before assuming a feature from a current review will be there.
 
 ### comma three
 
-The original comma three has entered long-term support status. Community discussions and official commentary indicate:
-- Critical bug fixes still continue
-- Some future software features may eventually diverge
-- openpilot support has become more limited compared to newer hardware
+With [openpilot 0.10](https://blog.comma.ai/010release/), comma moved the original three to its own long-term support track for bug fixes. Keep that in mind when comparing it with a used 3X.
 
 ### comma 3X
 
-The comma 3X remains fully supported and continues receiving modern openpilot updates alongside comma four hardware.
-
-comma representatives have explicitly stated there are no immediate plans to abandon 3X users, and that both platforms currently receive the same updates.
+The [1.0 release notes](https://blog.comma.ai/1.0release/) document improvements for both the 3X and four, including faster startup. Other changes, like the redesigned comma four display, are device-specific.
 
 ---
 
 # Why Older Hardware Eventually Falls Behind
 
-The main reason older devices lose feature parity is not artificial lockouts — it is compute demand.
+A new driving model has to run quickly enough to keep up with the road, even when the device is sitting in a hot windshield.
 
 Modern end-to-end driving models require:
 - More neural network compute
@@ -197,28 +148,17 @@ Modern end-to-end driving models require:
 - Faster memory bandwidth
 - Higher quality sensors
 
-As models improve, older devices may:
-- Continue receiving safety fixes
-- Still run stable releases
-- But eventually miss newer experimental features
-
-This is similar to how smartphones or gaming consoles age over time.
+That’s how an older device can still run a stable release and receive fixes while missing out on a newer model.
 
 ---
 
-# The Future of comma Hardware
+# From a Phone to a Desktop GPU
 
-One especially interesting direction mentioned by comma is external compute expansion.
+For years, getting more compute meant replacing the device on your windshield. Now comma sells [chestnut](https://comma.ai/shop/chestnut), an external GPU option for comma four.
 
-During early comma four discussions, comma talked about “comma compute,” an external higher-power compute box intended for much larger future driving models.
+With openpilot 1.0, the standard device runs a model called Scarab. Adding chestnut lets it run the larger Springbok model. That's a pretty remarkable turn for a project that started with phone hardware.
 
-The long-term vision appears to be:
-- Lightweight windshield hardware
-- Expandable external compute
-- Larger neural driving models
-- Continuous OTA improvements
-
-If that vision succeeds, future comma hardware may evolve more like a modular computing ecosystem than a traditional automotive accessory.
+Whether it’s worth putting a graphics card in your car is a different question. Our [chestnut buying guide](/blog/is-the-chestnut-gpu-upgrade-worth-it-for-comma-four-owners) looks at the kit, the price and the simulation results.
 
 ---
 
@@ -238,4 +178,4 @@ The comma four is currently the cleanest expression of that vision:
 - Widely compatible
 - Still deeply connected to the open-source openpilot ecosystem
 
-And unlike many automotive systems, older users are not immediately abandoned. While aging hardware eventually reaches practical limitations, comma has generally continued offering bug fixes and transitional support longer than many people expect in consumer electronics.
+If you're choosing between generations today, start with the car you drive and the software you want to run. The differences are often easier to spot in the release notes than in a photo of the device.

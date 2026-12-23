@@ -1,18 +1,18 @@
 ---
 title: "The Cheapest Path to an openpilot Setup"
 date: 2026-05-15T00:00:00.000Z
-description: A practical, no-fluff guide to getting openpilot running on a budget 
+description: "What a comma four costs with the harness, how to check a used car and what to budget if you're starting from scratch."
 category: Buyer's Guide
-readingTime: 8 min read
+readingTime: 9 min read
 ---
 
 ## What Is openpilot, and Why Does It Matter?
 
-openpilot is an open-source driver assistance system developed by comma.ai. Once paired with comma hardware, it replaces a car's factory lane-keeping and adaptive cruise systems with a significantly more capable neural-network-driven alternative — think smoother, more human-like highway driving, stop-and-go traffic handling, and even experimental stop-sign and red-light support. As of 2026, it supports over 325 vehicles and has logged more than 300 million miles of real-world driving across its user base.
+openpilot is an open-source driver assistance system developed by comma.ai. On supported cars it helps steer within the lane. Some cars keep their factory adaptive cruise control (ACC), while others let openpilot manage the gas and brakes. On those cars, [openpilot 1.0's Autospeed](/blog/openpilot-1-0-what-changes-for-drivers) can slow for curves and respond to red lights. You're still responsible for supervising every move.
 
-The pitch is compelling: for roughly $1,000–$1,500 in hardware, you can get Level 2 driver assistance that rivals — and in many users' experience, beats — what comes from most car manufacturers at the factory. No $10,000 "Full Self-Driving" package. No new car payment. Just a windshield-mounted device and a car-specific wiring harness.
+Already own a compatible car? The short answer is **$999 before tax** for a new comma four with the right harness, as of December 22, 2026. Install it yourself and you can skip the monthly subscription.
 
-But "roughly $1,000–$1,500" assumes you already own a compatible car. Most people don't. And that's where the real cost math starts.
+Need to buy a car, too? That's where the real cost math starts.
 
 ---
 
@@ -24,25 +24,42 @@ The current device is the **comma four**, released at COMMA_CON 2025. It packs t
 - **Display:** 1.9-inch OLED
 - **Cameras:** Triple-camera 360° vision system
 - **Connectivity:** Built-in Wi-Fi and LTE for over-the-air software updates
-- **Price:** $999
+- **Price** — [$999 with the car harness](https://comma.ai/shop/comma-four)
 - **Warranty:** 1-year limited hardware warranty
 - **Trial period:** 30-day money-back guarantee
 
 There are no ongoing subscription fees for openpilot — the software is free and open-source. The comma four does include one free month of *comma prime*, which adds a year of cloud video storage if you want it, but it's entirely optional.
 
-Used or refurbished comma 3X units do occasionally surface on the secondhand market (Reddit's r/Comma_ai, eBay) for $600–$800, and existing users can upgrade to the comma four for $699 after trading in any device in any condition. If you're patient and comfortable with older hardware, a secondhand 3X is still fully functional.
+A secondhand comma 3X can save you money if the right harness, cable and mount come with it. Ask for the original order details if you're counting on [remaining warranty coverage](https://comma.ai/support/warranty). If you're upgrading, the [comma four order page](https://comma.ai/shop/comma-four) shows $999 due up front and $699 after a $300 trade-in credit. Check the final amount with your harness selected.
 
 ---
 
-## The Harness: The Hidden Line Item
+## The Harness: What's Included?
 
-The comma four doesn't connect to your car by magic. Every supported vehicle requires a **car-specific harness** that plugs into the existing ADAS connector behind your rearview mirror or at the CAN gateway under the dashboard. The harness intercepts the camera and CAN signals and routes them through the comma four.
+The comma four connects to your car's CAN network through a vehicle-specific harness. On many cars it plugs in behind the rearview mirror. On some, the connection is down by the steering column.
 
-Harnesses are sold by comma.ai directly in their shop, bundled or à la carte. Common harness families include Honda Nidec, Honda Bosch A/B/C, Toyota A, Hyundai H/K/M, and GM — each compatible with specific model years. Pricing typically falls in the **$100–$200 range**, depending on the harness type.
+**Buying new?** Choose your exact car when you order. The harness is already in that $999 price. There's a $50 discount if you have the right harness and opt out.
 
-In practice, most drivers land in the **$1,200–$1,500 range all-in** for device plus harness, assuming DIY installation. Professional installation, if you want it, adds more.
+**Buying used or switching cars?** The [comma shop](https://comma.ai/shop) lists a separate harness for $99 and a connector for $50. Check which parts you can reuse before buying either. A used device with a missing harness needs to be at least $99 cheaper just to break even on that part.
 
-**Installation reality:** The harness install is genuinely plug-and-play for most supported vehicles. No cutting wires, no permanent modification. It takes 15–30 minutes following comma's video guides. You can remove it just as easily.
+### How Cheap Is That Used 3X, Really?
+
+Say a seller wants $700 for a 3X that came out of a Civic. You're putting it in a Corolla. The seller has the cable and power accessories, but the old mount is still stuck to their windshield.
+
+| What you'll need | Example cost |
+|---|---:|
+| Used comma 3X | $700 |
+| Complete Corolla harness | $99 |
+| Replacement mounts | $20 |
+| **Total** | **$819** |
+
+You've saved **$180** over a new comma four. If the seller has the right parts to reuse and you only need the $50 connector, your savings go up another $49. Missing a cable? [Price it separately](https://comma.ai/shop) before making an offer.
+
+I'd ask for a photo of everything laid out on a table, including the label on the connector. Even “came out of a Civic” leaves a pretty big question unanswered. The [2019–2021 Civic sedan takes Honda Bosch A, while the 2022 takes Bosch B](https://docs.comma.ai/cars/).
+
+Ask for the original order number and the email tied to it, too. You'll need both to use any remaining standard warranty. On a device that's already out of warranty, I'd want to see it power up and check the screen, camera lenses and cable connections in person.
+
+Comma estimates about 15 minutes for a typical [installation](https://comma.ai/setup). Give yourself a little extra time on your first one, especially if you want to tuck the cable neatly behind the trim. Our [Corolla walkthrough](/blog/install-openpilot-toyota-corolla) covers what happens between opening the box and that first calibrated drive.
 
 ---
 
@@ -52,12 +69,12 @@ This is the critical decision that most openpilot guides underplay. The hardware
 
 ### Does Your Current Car Work?
 
-Before anything else, check `comma.ai/vehicles` against your exact make, model, year, and trim. A few gotchas to be aware of:
+Start with [comma's compatibility chart](https://comma.ai/vehicles). A few gotchas are worth checking before you price the hardware.
 
-- **Trim matters.** Many supported models require Adaptive Cruise Control (ACC) and some form of Lane Keep Assist (LKAS) at the factory level. Budget trims often omit these. A 2021 Honda Civic LX (base) does not have Honda Sensing — a 2021 Civic EX does.
-- **Year cutoffs are sharp.** openpilot typically supports cars built around 2016 and later, when ADAS hardware became common. Older models almost certainly won't work without significant community effort.
-- **Some manufacturers are blocked.** BMW, Mercedes, Audi, Land Rover, and some Volvos use FlexRay instead of a CAN bus — they are not supported and there are no near-term plans to change that. Don't buy one expecting openpilot to work.
-- **Toyota's newer authentication.** Some newer Toyota models use a new message authentication method that currently blocks openpilot support. Always check the latest compatibility docs before purchasing.
+- **Trim matters.** The 2021 Civic sedan qualifies across trims, including LX. A 2022 Bolt EV needs both the 2LT trim and the Adaptive Cruise Control package.
+- **Year cutoffs are sharp.** The US Corolla sedan runs through 2022. Don't assume a 2023 will work just because the dashboard looks familiar.
+- **Check the model, even within a brand.** Some Audis qualify, including the 2019–2024 Q3 with ACC and Lane Assist. Plenty of others don't.
+- **Check the release.** A car labeled Custom in [comma's integration guide](https://github.com/commaai/opendbc/blob/master/docs/CARS.md) won't work out of the box with the standard release.
 
 If your current car is on the supported list with the right trim, you're done here. Buy the device and harness and skip the next section.
 
@@ -65,54 +82,48 @@ If your current car is on the supported list with the right trim, you're done he
 
 If you're in the market for a used car and openpilot compatibility is a priority, this is where you can engineer a genuinely cheap all-in setup. The strategy is simple: **target compatible used cars that are common, reliable, and cheap to insure and maintain.**
 
-The community's consensus best-value vehicles for openpilot:
+Here are six cars I'd look at first. The prices are **2026 Kelley Blue Book private-party estimates** for the specific trims linked below. Mileage, condition and your ZIP code can move those numbers quite a bit. An optional package may cost extra, so check the window sticker against [comma's supported-car table](https://docs.comma.ai/cars/) before you make an offer.
 
-| Vehicle | Why It Works | Rough Used Price (2025) |
-|---|---|---|
-| **Toyota Corolla (2020–2024)** | Toyota Safety Sense 2.0 widely equipped; excellent reliability | $16,000–$22,000 |
-| **Honda Civic (2019–2022)** | Honda Sensing standard on most trims; strong resale value | $16,000–$21,000 |
-| **Hyundai Elantra (2021–2023)** | Excellent openpilot longitudinal control; depreciates faster than Toyota/Honda | $14,000–$19,000 |
-| **Kia Forte (2019–2022)** | Similar platform to Elantra; cheaper on average | $13,000–$17,000 |
-| **Honda CR-V (2018–2022)** | Good for buyers wanting an SUV; Honda Sensing nearly universal | $19,000–$26,000 |
-| **Toyota Camry (2018–2021)** | TSS 2.0; slightly more expensive but very smooth openpilot experience | $18,000–$24,000 |
+| Used car | Example price | What to look for |
+|---|---:|---|
+| [2020 Toyota Corolla LE sedan](https://www.kbb.com/toyota/corolla/2020/) | $13,250 | All 2020–2022 sedan trims get openpilot speed control and automatic resume |
+| [2019 Honda Civic LX sedan](https://www.kbb.com/honda/civic/2019/?bodystyle=sedan) | $13,700 | All 2019–2022 sedan trims qualify. The 2022 gets all-speed centering and a different harness |
+| [2021 Hyundai Elantra Limited](https://www.kbb.com/hyundai/elantra/2021/) | $13,650 | Look for Smart Cruise Control (SCC) on 2021–2023 cars. Factory ACC handles speed on the standard release |
+| [2022 Kia Forte GT-Line](https://www.kbb.com/kia/forte/2022/) | $14,150 | Verify SCC even on a GT-Line. The 2022 gains automatic resume over the 2019–2021 cars |
+| [2018 Honda CR-V EX](https://www.kbb.com/honda/cr-v/2018/) | $16,100 | Look for Honda Sensing. The 2018–2022 gas model loses lane centering below 15 mph |
+| [2021 Toyota Camry LE](https://www.kbb.com/toyota/camry/2021/) | $16,450 | Check for full-speed radar cruise. On 2018–2021 four-cylinder L, LE and SE cars without it, openpilot only works above 28 mph |
 
-For the true budget ceiling, a **used 2021 Hyundai Elantra or Kia Forte with ACC and LKAS** can be found in the $13,000–$15,000 range at private-party prices. Add $1,200–$1,300 for the comma four and harness and you have a fully functional openpilot setup for around **$15,000 total** — less than the cost of a new base-model economy car with zero driver assistance.
+**My pick for a bumper-to-bumper commute?** The Corolla. You don't have to hunt down an option package, and you get both steering and speed assistance all the way down to a stop. If you regularly load up a stroller and a week's worth of groceries, I'd spend some time with the CR-V instead. Its cruise control can resume automatically even though you'll be doing the steering yourself in crawling traffic.
 
-> **Shopping for an openpilot-compatible car?** The [PilotCompatible vehicle finder](/) lists all 333+ supported models with harness details, trim requirements, and direct links to marketplace listings. Filter by make, year, or capability to find the right match.
+The Forte is a good example of when I'd pay a little more for a newer car. A 2021 with SCC can help steer at low speeds, but ACC can't accelerate below 6 mph and there's no automatic resume. A 2022 with SCC drops that threshold to zero and adds auto resume. If you drive 40 miles of open interstate every day, you might happily pocket the difference.
+
+At the Elantra's example price you're looking at **$14,649** with the new device, before taxes, registration and repairs. Compare that with the other picks in our [under-$20,000 guide](/blog/best-budget-openpilot-cars-20000).
+
+> **Shopping for an openpilot-compatible car?** Use the [PilotCompatible vehicle finder](/) to compare US model years, factory equipment and harnesses, then search listings near you.
 
 ### "I Want to Make My Current Car Work": The Harder Path
 
-If your car isn't on the official supported list, you have a few options — none of them as clean:
+Community projects sometimes support additional cars, and the [comma shop](https://comma.ai/shop) offers custom car ports. Before you count on a community project, find out who maintains it, which hardware it runs on and how recently someone tested your model year. You'll be relying on that project's updates and troubleshooting help.
 
-1. **Community forks:** The openpilot community maintains ports for cars not officially supported by comma. The wiki lists these. Quality and stability vary significantly. You may be debugging more than driving.
-2. **New car port commission:** comma.ai offers a paid porting service for vehicles that meet certain criteria (electronically controllable steering, gas, and brakes). This is expensive and intended for production vehicles not yet in the ecosystem.
-3. **Live with it:** A car that's close to supported but not quite (wrong trim, wrong year) is genuinely not supported. There's no workaround that doesn't involve community development.
+Hiring comma to do the work is a much bigger undertaking. You have to supply the car, and the service is aimed at preproduction and nonproduction vehicles. That's a lot to take on because the cheaper of two used cars on the lot happens to be missing adaptive cruise.
 
-The honest advice: if your car isn't supported, don't try to force it. The value of openpilot comes from *it just working*, reliably, every time you get on the highway. A half-ported car on an unofficial branch is a project, not a product.
+If you want a daily driver, I'd wait for a standard release or shop for another car. A bargain on the wrong trim gets expensive in a hurry.
 
 ---
 
 ## Insurance and Warranty Reality
 
-This is the section that generates the most anxiety in the community, and the reality is far more mundane than the forums suggest.
-
 ### Your Car Warranty
 
-Under the **Magnuson-Moss Warranty Act**, a manufacturer cannot void your warranty simply because you installed an aftermarket device. They would need to demonstrate that the device caused the specific failure being claimed. Since the comma four is non-destructive — it plugs into an existing connector and makes no permanent changes — there is no realistic warranty exposure from installation alone. Remove it, and the car is factory-stock again.
+The [FTC explains](https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts) that using aftermarket parts alone doesn't void a vehicle warranty. If a part or its installation causes damage, coverage for that damage can be denied. Follow the setup guide, keep your receipts and read the warranty for your car.
 
 ### Car Insurance
 
-comma.ai's official position is that insurance coverage is between you and your provider, and they recommend contacting your insurer directly. However, their FAQ notes that comma hardware users have successfully obtained and maintained coverage, and they have not heard of any provider rejecting coverage to comma users.
+[Comma recommends asking your insurer directly](https://comma.ai/support). Before you spend the money, explain what you're installing and ask whether you need to report the modification, whether it affects your premium and whether the device itself would be covered. Get the answer in writing.
 
-The community's experience on Reddit bears this out: most users simply don't disclose the device (it's treated like any other dash cam), and no one has reported an insurer denying a claim specifically because openpilot was running. Insurance companies are beginning to recognize the safety benefits of driver assistance technology — a system that keeps you attentive and centered in your lane is not obviously a liability.
+One question I'd ask specifically is, “If someone breaks a window and takes the device, which part of my policy would cover it, and what's the deductible?” A $500 deductible, for example, would leave you paying about half the price of a new setup even if the whole kit qualified for replacement.
 
-That said, a few practical notes:
-
-- **openpilot is a Level 2 system.** You are legally and practically the driver at all times. The system requires an attentive, hands-nearby driver. If you cause an accident while using it, you are responsible — not comma.ai.
-- **If an accident occurs**, the data openpilot logs (road cameras, CAN data, GPS) could theoretically be subpoenaed. Most users accept this tradeoff.
-- **Some insurers may ask** about aftermarket devices during a claim if the car was in an accident. Having a device that was *assisting* you, not *replacing* you, is generally not a problem.
-
-Bottom line: don't stress about this. Treat the comma four like you'd treat a dashcam and drive attentively.
+You're still the driver. Keep watching the road and be ready to take over immediately.
 
 ---
 
@@ -120,44 +131,43 @@ Bottom line: don't stress about this. Treat the comma four like you'd treat a da
 
 One of openpilot's genuine advantages over competing systems is its ongoing cost structure:
 
-- **openpilot software:** Free, open-source, updated continuously over the air
-- **comma prime (optional):** Adds cloud video storage for your drives; optional but inexpensive
-- **Hardware maintenance:** The device has a 1-year warranty; community repair guides exist for out-of-warranty units
-- **Harness portability:** Your harness and device move with you if you change cars. Buy a new connector ($30–$50) for the new vehicle's plug type, and your whole setup transfers
+- **openpilot software** — Free, with over-the-air updates.
+- **[comma prime](https://comma.ai/connect)** — Optional. The US plan is $24 a month, or $14 for Lite without data. Check trial renewal terms if you sign up.
+- **Hardware** — A one-year limited warranty is included. [commacare](/blog/commacare-warranty-announced) can extend that for eligible subscribers.
+- **Switching cars** — Budget for any harness parts you'll need for the next one.
 
-There are no subscription fees required to run openpilot. That's a meaningful distinction from Tesla's FSD ($99/month) or GM's Super Cruise subscription ($25–$35/month). Over three years, the absence of a subscription saves you $1,000–$3,500 compared to those alternatives.
+Moving between two cars in the family? If you want to leave a complete harness and a mount in each, budget another **$119** at the shop prices above. Check the parts list for the second car before you order, especially if you want to leave the power cable tucked away in each one.
+
+Comparing this with [Tesla or Super Cruise](/blog/openpilot-vs-tesla-autopilot-vs-gm-super-cruise)? Check how many months are included with the car and what you'd pay after that. You can run openpilot without either Prime plan.
 
 ---
 
 ## The Total Budget Breakdown
 
-Here's what the cheapest legitimate openpilot setup looks like in 2026, for someone starting from zero:
+Here's how the math works if you find a compatible used car for $13,000–$15,000.
 
 | Item | Budget Option | Notes |
 |---|---|---|
-| **Compatible used car** | $13,000–$15,000 | Private-party 2021 Hyundai Elantra or Kia Forte with ACC/LKAS |
-| **comma four device** | $999 | New from comma.ai; 30-day return window |
-| **Car harness** | ~$150 | Model-specific, from comma.ai shop |
-| **Installation** | $0 | DIY; 15–30 min; no tools required |
-| **openpilot software** | $0 | Open-source |
-| **Total** | ~$14,200–$16,150 | All-in, no ongoing fees |
+| **Compatible used car** | $13,000–$15,000 | Example budget for a 2021 Elantra with SCC |
+| **comma four** | $999 | New from comma.ai |
+| **Car harness** | Included | Select the correct one at checkout |
+| **Installation** | $0 | DIY |
+| **openpilot software** | $0 | No subscription required |
+| **Subtotal** | **$13,999–$15,999** | Before taxes, fees, inspection and repairs |
 
-For someone who already owns a compatible car, the cost is simply **$999 + ~$150 = ~$1,150**.
+Already have the car? The same DIY setup starts at **$999** before tax.
 
 ---
 
 ## Tips Before You Buy
 
-- **Always check `comma.ai/vehicles` for your exact year and trim**, not just make and model. Half the support questions in the community come from people who bought the wrong trim.
-- **Prioritize Hyundai/Kia if budget is tight.** They tend to depreciate faster than Toyota or Honda, making them cheaper used while offering excellent openpilot support — including full longitudinal control at all speeds on many models.
-- **Search for the device secondhand before buying new.** The r/Comma_ai subreddit has a buy/sell thread; used 3X units at $650–$750 are common.
-- **Test drive before committing.** comma.ai's 30-day money-back guarantee exists for a reason. Install it, use it for a few weeks on your real commute, and decide.
-- **Join the community.** Discord and Reddit have active communities that can answer car-specific questions, recommend forks with extra features, and troubleshoot edge cases. The ecosystem is the product as much as the hardware is.
+- **Get the window sticker.** Look for the exact equipment named in the compatibility chart.
+- **Check the speed limits.** If your commute is mostly stop-and-go, automatic resume may matter more than heated seats.
+- **Price the whole kit.** Include any missing hardware when comparing used devices.
+- **Watch the calendar.** The [30-day trial](https://comma.ai/shop/comma-four) starts on delivery. Have the car ready so you can try the setup on your actual commute.
 
 ---
 
 ## The Bottom Line
 
-openpilot is the most cost-effective path to genuinely useful driver assistance technology available today — but only if you own, or buy, a compatible car. The device and harness are the easy part. The car decision is where you either save yourself thousands of dollars or accidentally close the door entirely.
-
-If you're car shopping anyway, filter for a 2019–2023 Hyundai, Kia, Honda, or Toyota with factory ACC and lane-keep. You'll spend less on the car than you would on any new vehicle with comparable technology, pay nothing for the software that keeps improving it, and skip the subscription fees that make competing systems expensive over time. That's the cheap path — and it works.
+If the car in your driveway already qualifies, that's your cheapest starting point. If you're shopping anyway, get the window sticker before you negotiate. Spending five minutes checking for an option can save you thousands of dollars on the wrong car.

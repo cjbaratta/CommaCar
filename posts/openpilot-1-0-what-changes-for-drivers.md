@@ -59,7 +59,7 @@ The new sleep warning can sound even when you're driving manually. On the comma 
 
 For comma, the interesting question is how much better it can make the device already on your windshield. It trained a large model called **Springbok** and used it to teach a smaller one called **Scarab**. Scarab runs on the device itself. That gives comma a way to bring some of the gains from a larger model to existing owners without asking everyone to buy a separate graphics processor.
 
-For the openpilot community, the most useful part of the launch may be the [public model test results](https://blog.comma.ai/1.0release-model-card/). Scarab passed about 73% of comma's simulated highway speed tests, up from 46% for the previous model. On a separate set of simulated turns, the pass rate fell from 59% to 54%.
+For the openpilot community, the most useful part of the launch may be the [public model test results](https://blog.comma.ai/1.0release-model-card/). Scarab passed about 73% of comma's simulated highway speed convergence tests, up from 46% for the previous model. On a separate set of simulated turns, the pass rate fell from 59% to 54%.
 
 That's a useful starting point for anyone working on the [open-source project](https://github.com/commaai/openpilot). Can the next model keep those highway gains and do better on turns? Publishing the results gives developers outside comma a way to track both numbers across releases.
 
