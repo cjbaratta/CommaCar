@@ -1,11 +1,20 @@
 import { readdirSync, readFileSync } from "node:fs";
 import matter from "gray-matter";
 import { marked, Renderer } from "marked";
+import { activeAds } from "./advertising.mjs";
+import { infoPages } from "./info.mjs";
 import { guides, guideLink, modelGuide } from "../src/lib/guides.js";
 import { escapeHtml as h, slug } from "../src/lib/text.js";
 import { usVehicles, displayYears, makes } from "../src/lib/vehicles.js";
 
 export const origin = "https://www.pilotcompatible.com";
+const publisher = {
+  "@type": "Organization",
+  "@id": origin + "/about/#skyward-design",
+  name: "Skyward Design",
+  url: origin + "/about/",
+  address: { "@type": "PostalAddress", addressCountry: "US" },
+};
 
 export function readPosts() {
   const posts = readdirSync("posts").filter(name => name.endsWith(".md")).map(name => {
@@ -23,7 +32,7 @@ export function readPosts() {
 }
 
 function metadata(schema) {
-  const json = JSON.stringify({ "@context": "https://schema.org", ...schema }).replaceAll("<", "\\u003c");
+  const json = JSON.stringify({ "@context": "https://schema.org", publisher, ...schema }).replaceAll("<", "\\u003c");
   return `<link rel="alternate" type="application/rss+xml" title="PilotCompatible" href="/feed.xml">
     <script type="application/ld+json">${json}</script>`;
 }
@@ -45,25 +54,79 @@ function card(post, heading = "h2") {
   </article>`;
 }
 
-export function renderIndex(html, posts) {
+function infoLinks(items, current) {
+  return items.map(({ path, label }) =>
+    `<a href="${path}"${path === current ? ' aria-current="page"' : ""}>${h(label)}</a>`
+  ).join("\n");
+}
+
+function footer(latest) {
+  const links = [guides.checklist, guides.compatibility].map(([id, title]) =>
+    `<a href="/blog/${id}">${h(title)}</a>`);
+  if (latest) links.push(`<a href="${latest.path}">${h(latest.title)}</a>`);
+  return `<footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="eyebrow">PilotCompatible</a>
+        <p>Find US vehicles that support openpilot and check the equipment you need before you buy.</p>
+        <p class="footer-copyright">Designed and operated by <a href="/about/">Skyward Design</a> in the United States.<br>&copy; ${new Date().getFullYear()} Skyward Design.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Site map">
+        <div class="footer-nav-group">
+          <strong>Vehicles</strong>
+          <a href="/">Vehicle finder</a>
+          <a href="/vehicles/">All supported models</a>
+          <a href="https://comma.ai/vehicles">comma.ai vehicles</a>
+        </div>
+        <div class="footer-nav-group">
+          <strong>Guides &amp; Blog</strong>
+          <a href="/blog/">All articles</a>
+          ${links.join("")}
+          <a href="/feed.xml">RSS feed</a>
+        </div>
+        <div class="footer-nav-group">
+          <strong>About the site</strong>
+          ${infoLinks(infoPages, null)}
+        </div>
+      </nav>
+    </div>
+  </footer>`;
+}
+
+export function infoPage(info, css, ads = activeAds) {
+  const content = readFileSync(new URL(`../pages${info.path.slice(0, -1)}.md`, import.meta.url), "utf8");
+  const disclosure = info.path === "/privacy/" && ads ? `\n\n## Advertising\n\n${ads.disclosure}` : "";
+  const body = `<nav class="info-nav" aria-label="About the site">
+      <span class="eyebrow">About the site</span>
+      ${infoLinks(infoPages, info.path)}
+    </nav>
+    <article class="info-article"${info.type === "AboutPage" ? ' id="skyward-design"' : ""}>
+      <header>
+        <h1>${h(info.title)}</h1>
+      </header>
+      <div class="post-body">${markdown(content + disclosure)}</div>
+    </article>`;
+  const schema = { "@type": info.type ?? "WebPage", name: info.title };
+  if (info.type === "AboutPage") schema.about = { "@id": publisher["@id"] };
+  return page(info, schema, body, css, "info-layout");
+}
+
+export function renderIndex(html, posts, ads = activeAds) {
+  if (ads) html = html.replace("</head>", () => ads.head + "</head>");
+  html = html.replace("<!--site-footer-->", () => footer(posts[0]));
   if (html.includes("<!--articles-->")) {
     const schema = { "@type": "Blog", name: "PilotCompatible", url: origin + "/blog/",
       blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: p.title, url: origin + p.path })) };
     return html.replace("<!--articles-->", () => posts.map(p => card(p)).join(""))
       .replace("</head>", () => metadata(schema) + "</head>");
   }
-  const links = [guides.checklist, guides.compatibility].map(([id, title]) =>
-    `<a href="/blog/${id}">${h(title)}</a>`);
-  if (posts.length) links.push(`<a href="${posts[0].path}">${h(posts[0].title)}</a>`);
   return html.replaceAll("<!--count-->", String(usVehicles.length))
     .replace("<!--guide-->", () => guideLink(guides.checklist, true))
-    .replace("<!--year-->", String(new Date().getFullYear()))
-    .replace("<!--footer-guides-->", () => links.join(""))
     .replace("<!--latest-->", () => posts.slice(0, 3).map(p => card(p, "h3")).join(""))
     .replace("</head>", () => metadata({ "@type": "WebSite", name: "PilotCompatible", url: origin + "/" }) + "</head>");
 }
 
-function page({ title, description, path }, schema, body, css) {
+function page({ title, description, path }, schema, body, css, layout = "") {
   const url = origin + path;
   const isPost = schema["@type"] === "BlogPosting";
   return `<!doctype html>
@@ -87,19 +150,15 @@ function page({ title, description, path }, schema, body, css) {
       <a href="/" class="blog-site-logo"><span class="eyebrow">PilotCompatible</span></a>
       <nav class="blog-nav" aria-label="Site navigation"><a href="/blog/">Guides &amp; Blog</a></nav>
     </header>
-    <main class="blog-main${isPost ? "" : " directory"}">${body}</main>
-    <footer class="blog-footer">
-      <a href="/blog/">All articles</a>
-      <a href="/vehicles/">All vehicles</a>
-      <a href="/">Vehicle finder</a>
-    </footer>
+    <main class="blog-main ${layout}">${body}</main>
+    ${footer()}
   </body>
 </html>`;
 }
 
-export function article(post, css) {
+function markdown(content) {
   const ids = new Set();
-  const offset = /^# /m.test(post.content) ? 1 : 0;
+  const offset = /^# /m.test(content) ? 1 : 0;
   const renderer = new Renderer();
   renderer.heading = function ({ depth, text, tokens }) {
     const level = Math.min(6, depth + offset);
@@ -109,11 +168,14 @@ export function article(post, css) {
     ids.add(id);
     return `<h${level} id="${id}">${this.parser.parseInline(tokens)} <a class="permalink" aria-label="Link to ${h(text)}" href="#${id}">#</a></h${level}>`;
   };
-  const body = marked.parse(post.content, { renderer });
+  return marked.parse(content, { renderer });
+}
+
+export function article(post, css) {
+  const body = markdown(post.content);
   return page(post, {
     "@type": "BlogPosting", headline: post.title, datePublished: post.date,
     mainEntityOfPage: origin + post.path, articleSection: post.category,
-    publisher: { "@type": "Organization", name: "PilotCompatible", url: origin + "/" },
   }, `<article class="post-article">
     <header class="post-header">
       <span class="post-category">${h(post.category || "Guide")}</span>
@@ -153,8 +215,9 @@ export function directory(css) {
     <div class="post-body"><p>These ${usVehicles.length} US-market entries come from our <a href="/">vehicle finder</a>.
     Check the exact model year and equipment against the
     <a href="https://comma.ai/vehicles">comma.ai vehicle chart</a> before buying.</p>
+    <p><a href="/methodology/">How we check compatibility</a> · <a href="/contact/">Report a correction</a></p>
     <nav aria-label="Jump to make">${makes.map(make => `<a href="#${slug(make)}">${h(make)}</a>`).join("")}</nav>
-    ${sections.join("")}</div>`, css);
+    ${sections.join("")}</div>`, css, "directory");
 }
 
 export function feed(posts) {
@@ -170,7 +233,7 @@ ${posts.map(p => `<item><title>${h(p.title)}</title><link>${origin + p.path}</li
 export function sourceIndex(posts) {
   return `# PilotCompatible
 
-> US-market openpilot vehicle finder and guides. Verify current vehicle support at https://comma.ai/vehicles.
+> US-market openpilot vehicle finder and guides designed and operated by Skyward Design. Verify current vehicle support at https://comma.ai/vehicles.
 
 ## Reference
 
@@ -178,6 +241,10 @@ export function sourceIndex(posts) {
 - [Compatibility by make and model](${origin}/vehicles/): Model years, trim requirements, harnesses and source links.
 - [Blog](${origin}/blog/)
 - [RSS feed](${origin}/feed.xml)
+
+## About PilotCompatible
+
+${infoPages.map(info => `- [${info.title}](${origin + info.path}): ${info.description}`).join("\n")}
 
 ## Articles
 

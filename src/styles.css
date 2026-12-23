@@ -1297,28 +1297,6 @@ dd {
 }
 
 /* ============================================================
-   Blog footer
-   ============================================================ */
-
-.blog-footer {
-  display: flex;
-  gap: 24px;
-  padding: 24px clamp(18px, 4vw, 48px);
-  border-top: 1px solid var(--line);
-  font-size: 0.86rem;
-}
-
-.blog-footer a {
-  color: var(--accent-strong);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.blog-footer a:hover {
-  text-decoration: underline;
-}
-
-/* ============================================================
    Blog responsive
    ============================================================ */
 
@@ -1342,7 +1320,7 @@ dd {
 }
 
 /* ============================================================
-   Site footer (main app)
+   Shared site footer
    ============================================================ */
 
 .site-footer {
@@ -1353,8 +1331,8 @@ dd {
 
 .site-footer-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 64px;
+  grid-template-columns: minmax(210px, 1fr) 3fr;
+  gap: 32px 48px;
   width: min(1440px, 100%);
   margin: 0 auto;
   padding: 40px clamp(18px, 4vw, 48px) 32px;
@@ -1382,7 +1360,7 @@ dd {
 
 .footer-nav {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.4fr 1fr;
   gap: 24px 32px;
 }
 
@@ -1418,15 +1396,25 @@ dd {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
-  .footer-nav {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 670px) {
   .footer-nav {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .footer-nav-group:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-nav-group:last-child strong {
+    grid-column: 1 / -1;
   }
 
   .footer-nav-group {
@@ -1552,8 +1540,7 @@ dd {
   text-wrap: pretty;
 }
 
-.post-card-meta,
-.blog-footer {
+.post-card-meta {
   flex-wrap: wrap;
 }
 
@@ -1695,4 +1682,121 @@ dd {
   color: var(--accent-strong);
   font-weight: 700;
   padding: 6px 0;
+}
+
+.footer-brand .eyebrow {
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.footer-copyright a {
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.footer-brand a:hover {
+  text-decoration: underline;
+}
+
+/* Information pages */
+.info-layout {
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 88px);
+  padding-top: clamp(40px, 6vw, 76px);
+}
+
+.info-nav {
+  display: grid;
+  gap: 3px;
+  position: sticky;
+  top: 28px;
+}
+
+.info-nav .eyebrow {
+  margin: 0 14px 12px;
+}
+
+.info-nav a {
+  border-radius: 6px;
+  padding: 12px 14px;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 620;
+  color: #424d50;
+}
+
+.info-nav a:hover {
+  background: #e8eeeb;
+}
+
+.info-nav a[aria-current] {
+  font-weight: 760;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.info-article h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0 0 22px;
+}
+
+.info-article .post-body {
+  max-width: 68ch;
+  color: #333e40;
+}
+
+.info-article .post-body > p:first-child {
+  font-size: 1.14rem;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-article .post-body h2 {
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin-top: 1.7em;
+  margin-bottom: 0.5em;
+  text-wrap: pretty;
+}
+
+.info-article a {
+  text-underline-offset: 3px;
+}
+
+.info-article li {
+  padding-left: 0.25em;
+}
+
+.info-article li::marker {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .info-layout {
+    display: block;
+    max-width: 68ch;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .info-nav {
+    display: none;
+  }
+}
+
+@media (max-height: 440px) {
+  .info-nav {
+    position: static;
+  }
 }

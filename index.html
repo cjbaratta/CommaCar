@@ -28,11 +28,6 @@
     />
     <meta name="theme-color" content="#0d4a5a" />
     <title>PilotCompatible — Find openpilot-ready cars near you</title>
-    <!--<link
-      rel="preconnect"
-      href="https://pagead2.googlesyndication.com"
-      crossorigin
-    />-->
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="icon" href="/favicon.ico" sizes="64x64" />
@@ -92,29 +87,7 @@
         <div class="latest-posts"><!--latest--></div>
       </section>
     </main>
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div class="footer-brand">
-          <span class="eyebrow">PilotCompatible</span>
-          <p>Find openpilot-compatible cars near you. Browse supported models, compare trim requirements, and launch marketplace searches.</p>
-          <p class="footer-copyright">&copy; <!--year--> Skyward Design. All rights reserved.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Site map">
-          <div class="footer-nav-group">
-            <strong>Tool</strong>
-            <a href="/">Vehicle finder</a>
-            <a href="/vehicles/">All supported models</a>
-            <a href="https://comma.ai/vehicles" target="_blank" rel="noreferrer">comma.ai vehicles</a>
-          </div>
-          <div class="footer-nav-group">
-            <strong>Guides &amp; Blog</strong>
-            <a href="/blog/">All articles</a>
-            <!--footer-guides-->
-            <a href="/feed.xml">RSS feed</a>
-          </div>
-        </nav>
-      </div>
-    </footer>
+    <!--site-footer-->
     <script type="module" src="./src/app.js"></script>
     <script>
       if ("serviceWorker" in navigator && location.hostname === "www.pilotcompatible.com") {
@@ -123,36 +96,5 @@
         });
       }
     </script>
-    <!-- AdSense disabled (no active campaigns)
-    <script>
-      const runWhenIdle = (callback) => {
-        if ("requestIdleCallback" in window) {
-          window.requestIdleCallback(callback, { timeout: 2000 });
-        } else {
-          window.setTimeout(callback, 1200);
-        }
-      };
-
-      const loadScript = ({ src, async = true, crossOrigin }) =>
-        new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = src;
-          script.async = async;
-          if (crossOrigin) script.crossOrigin = crossOrigin;
-          script.onload = resolve;
-          script.onerror = reject;
-          document.head.append(script);
-        });
-
-      window.addEventListener("load", () => {
-        runWhenIdle(() => {
-          loadScript({
-            src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4983054307543608",
-            crossOrigin: "anonymous",
-          }).catch(() => {});
-        });
-      });
-    </script>
-    -->
   </body>
 </html>

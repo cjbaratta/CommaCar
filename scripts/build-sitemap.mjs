@@ -1,4 +1,5 @@
 import { readdir, writeFile } from 'node:fs/promises';
+import { infoPages } from './info.mjs';
 
 const ORIGIN = 'https://www.pilotcompatible.com';
 const postsDirectory = new URL('../posts/', import.meta.url);
@@ -14,6 +15,7 @@ const paths = [
   '/',
   '/blog/',
   '/vehicles/',
+  ...infoPages.map(page => page.path),
   ...postFiles.map(filename => `/blog/${encodeURIComponent(filename.slice(0, -3))}`),
 ];
 

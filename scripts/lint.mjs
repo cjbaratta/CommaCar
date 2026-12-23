@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const roots = ["src", "scripts", "test"];
+const roots = ["src", "scripts", "test", "pages"];
 const jsFiles = [];
 const textFiles = ["package.json", "index.html", "README.md"];
 

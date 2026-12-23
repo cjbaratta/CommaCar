@@ -13,6 +13,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.pilotcompatible.com/about/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pilotcompatible.com/contact/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pilotcompatible.com/methodology/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pilotcompatible.com/editorial-policy/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pilotcompatible.com/privacy/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.pilotcompatible.com/terms/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.pilotcompatible.com/blog/adas-names-autopilot-propilot-hda-explained</loc>
     <priority>0.8</priority>
   </url>

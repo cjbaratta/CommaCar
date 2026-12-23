@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
-import { article, directory, feed, readPosts, renderIndex, sourceIndex } from "./scripts/site.mjs";
+import { infoPages } from "./scripts/info.mjs";
+import { article, directory, feed, infoPage, readPosts, renderIndex, sourceIndex } from "./scripts/site.mjs";
 
 function sitePages() {
   const extras = {
@@ -8,6 +9,9 @@ function sitePages() {
     "/feed.xml": { render: feed, type: "application/rss+xml" },
     "/llms.txt": { render: sourceIndex, type: "text/plain" },
   };
+  for (const page of infoPages) {
+    extras[page.path] = { render: (_, css) => infoPage(page, css), type: "text/html" };
+  }
   return {
     name: "pilotcompatible-pages",
     transformIndexHtml: {
@@ -17,7 +21,7 @@ function sitePages() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url.split("?")[0];
-        if (path === "/vehicles" || path === "/blog") {
+        if (path === "/blog" || Object.hasOwn(extras, path + "/")) {
           res.writeHead(301, { Location: path + "/" }).end();
           return;
         }

@@ -10,7 +10,7 @@ A lightweight static Vite app for finding US-market vehicles with comma.ai openp
 
 - `npm run dev` starts the local Vite server.
 - `npm run build` regenerates the sitemap and creates the production build.
-- `npm run build:sitemap` refreshes `public/sitemap.xml` with the home page, vehicle directory, canonical blog index, and every post in `posts/`.
+- `npm run build:sitemap` refreshes `public/sitemap.xml` with the home page, vehicle directory, information pages, canonical blog index, and every post in `posts/`.
 - `npm run indexnow:submit` submits the current sitemap URLs to IndexNow after a production deploy.
 - `npm test` runs the public-readiness regression tests.
 - `npm run lint` checks JavaScript syntax and repository hygiene.
@@ -21,9 +21,15 @@ A lightweight static Vite app for finding US-market vehicles with comma.ai openp
 
 The Vite build renders the homepage guides, blog index, articles, and the complete US vehicle directory at `/vehicles/` as HTML. The interactive finder uses the same vehicle data. Each article has a canonical URL and section links. The build also creates `/feed.xml` and `/llms.txt`. No submission happens during a build.
 
+The six information pages live in `pages/`. Their URLs, titles and descriptions in `scripts/info.mjs` also supply the navigation, sitemap and source index. These pages stay separate from the blog and RSS feed.
+
 The three latest cards are selected by publication date. To add a model-specific recommendation, update `src/lib/guides.js` and its tests. The featured link prioritizes an empty result, a matching model, the EV filter, then a budget up to $20,000. Other searches show the used-car checklist.
 
 Local development and builds read every Markdown file in `posts/`, including local drafts. For a release preview, build a copy containing only the intended articles, then run `npm exec -- vite preview --host 127.0.0.1` there.
+
+## Advertising and privacy
+
+Advertising is off. In `scripts/advertising.mjs`, `activeAds` is the single build-time setting for the homepage and blog index ad tags and the privacy page disclosure. Leave it at `null` until a network is approved and ready to serve ads. At launch, review the network’s actual data practices, consent setup and publisher ID, then select its configuration in the same release. For a different provider, supply its own tag and disclosure together.
 
 ## Publishing a blog post
 
