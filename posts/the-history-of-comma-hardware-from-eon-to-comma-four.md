@@ -3,7 +3,7 @@ title: "The History of comma Hardware: From EON to comma four"
 category: Guide
 date: "2026-05-07T05:00:00.000Z"
 readingTime: 7 min read
-description: A look through the hardware evolution of Comma AI devices
+description: "Trace comma.ai hardware from the EON DevKit to comma four. See how cameras and processing power changed and which devices still support openpilot."
 ---
 Over the last decade, comma.ai has gone from a tiny startup experimenting with smartphone-based driver assistance to one of the most influential names in the open-source ADAS world. Their hardware evolution mirrors the growth of openpilot itself: better cameras, more compute, wider car compatibility, and increasingly refined user experiences.
 

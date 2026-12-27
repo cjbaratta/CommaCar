@@ -1,7 +1,7 @@
 ---
 title: "Best openpilot-Compatible Cars for Long Road Trips in 2026 and 2027"
 date: 2026-10-23T12:00:00.000-05:00
-description: "The best openpilot-compatible road-trip cars for families, EV drivers, budget shoppers, and luxury buyers, with verified model years and package requirements."
+description: "Compare openpilot-compatible cars for long road trips, from budget sedans to family SUVs and EVs. Check model years and required packages."
 category: Guide
 readingTime: 10 min read
 ---

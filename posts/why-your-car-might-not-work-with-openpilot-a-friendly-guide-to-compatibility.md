@@ -1,7 +1,7 @@
 ---
 title: "Why Your Car Might Not Work With openpilot: A Friendly Guide to Compatibility"
 date: 2026-05-01T17:38:00.000-05:00
-description: A tour of the six main reasons cars get left out of openpilot
+description: "Learn six reasons your car may lack openpilot support, from missing factory options to changes in steering hardware between model years."
 category: Guide
 readingTime: 8 min read
 ---

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { article, directory, feed, origin, readPosts, renderIndex, sourceIndex } from "../scripts/site.mjs";
+import { article, directory, feed, infoPage, origin, readPosts, renderIndex, sourceIndex } from "../scripts/site.mjs";
+import { infoPages } from "../scripts/info.mjs";
 import { featuredGuide, guides } from "../src/lib/guides.js";
 import { filterVehicles, usVehicles } from "../src/lib/vehicles.js";
 
@@ -11,6 +12,27 @@ const paths = new Set(posts.map(p => p.path));
 function schema(html) {
   return JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
 }
+
+test("each public page has one unique, concise meta description", () => {
+  const pages = [
+    ["/", renderIndex(readFileSync("index.html", "utf8"), posts)],
+    ["/blog/", renderIndex(readFileSync("blog/index.html", "utf8"), posts)],
+    ["/vehicles/", directory("/style.css")],
+    ...infoPages.map(page => [page.path, infoPage(page, "/style.css")]),
+    ...posts.map(post => [post.path, article(post, "/style.css")]),
+  ];
+  const seen = new Set();
+  for (const [path, html] of pages) {
+    const tags = html.match(/<meta\s+name="description"[^>]*>/gi) ?? [];
+    assert.equal(tags.length, 1, path);
+    const description = tags[0].match(/content="([^"]*)"/)?.[1].trim() ?? "";
+    // Count escaped characters once. This range is our editorial target.
+    const length = [...description.replace(/&(?:amp|lt|gt|quot|#39);/g, "_")].length;
+    assert.ok(length >= 80 && length <= 155, `${path}: expected 80–155 characters, got ${length}`);
+    assert.ok(!seen.has(description), `Duplicate description on ${path}`);
+    seen.add(description);
+  }
+});
 
 test("featured guides use the actual matches, with a buying checklist as fallback", () => {
   const defaults = {
