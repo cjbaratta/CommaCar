@@ -22,7 +22,9 @@ Your browser can save copies of pages and files to load them again, including of
 
 ## Analytics
 
-We use [Plausible Analytics](https://plausible.io/data-policy) on the vehicle finder to understand visits, traffic sources and device types. Plausible uses the IP address to estimate location and reports aggregate statistics. It says it does not store raw IP addresses or use analytics cookies. Its standard reports discard ordinary search parameters from page addresses while retaining supported campaign tags.
+We use [Plausible Analytics](https://plausible.io/data-policy) across PilotCompatible to understand visits, traffic sources, device types, outbound link clicks and file downloads. Your browser sends Plausible the page address and, when you follow an external link, the destination address. These addresses can include search filters such as your ZIP code.
+
+Plausible uses the IP address to estimate location and reports aggregate statistics. It says it does not store raw IP addresses or use analytics cookies. Its standard reports discard ordinary search parameters from page addresses while retaining supported campaign tags.
 
 ## Email and privacy requests
 

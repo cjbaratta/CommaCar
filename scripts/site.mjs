@@ -31,10 +31,23 @@ export function readPosts() {
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.path.localeCompare(b.path));
 }
 
+const analytics = `<!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-geHAR_KSLPc8Xhuu8yREf.js"></script>
+    <script>
+      window.plausible = window.plausible || function () {
+        (plausible.q = plausible.q || []).push(arguments);
+      };
+      plausible.init = plausible.init || function (options) {
+        plausible.o = options || {};
+      };
+      plausible.init();
+    </script>`;
+
 function metadata(schema) {
   const json = JSON.stringify({ "@context": "https://schema.org", publisher, ...schema }).replaceAll("<", "\\u003c");
   return `<link rel="alternate" type="application/rss+xml" title="PilotCompatible" href="/feed.xml">
-    <script type="application/ld+json">${json}</script>`;
+    <script type="application/ld+json">${json}</script>
+    ${analytics}`;
 }
 
 function card(post, heading = "h2") {

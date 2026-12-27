@@ -25,15 +25,28 @@ test("information pages have canonical URLs, descriptive metadata and an active 
   }
 });
 
-test("every page template serves all six footer links without JavaScript", () => {
-  const pages = [
+function pageTemplates() {
+  return [
     renderIndex(readFileSync("index.html", "utf8"), posts),
     renderIndex(readFileSync("blog/index.html", "utf8"), posts),
     article(posts[0], "/style.css"),
     directory("/style.css"),
     ...infoPages.map(info => infoPage(info, "/style.css")),
   ];
-  for (const html of pages) {
+}
+
+test("every page template loads and initializes Plausible once in the head", () => {
+  for (const html of pageTemplates()) {
+    const head = html.split("</head>")[0];
+    assert.match(head, /<script async src="https:\/\/plausible\.io\/js\/pa-geHAR_KSLPc8Xhuu8yREf\.js">/);
+    assert.match(head, /plausible\.init\(\)/);
+    assert.equal(html.match(/plausible\.io\/js\//g)?.length, 1);
+    assert.equal(html.match(/plausible\.init\(\)/g)?.length, 1);
+  }
+});
+
+test("every page template serves all six footer links without JavaScript", () => {
+  for (const html of pageTemplates()) {
     const footers = [...html.matchAll(/<footer class="site-footer">([\s\S]*?)<\/footer>/g)];
     assert.equal(footers.length, 1);
     for (const path of paths) assert.ok(footers[0][1].includes(`href="${path}"`), path);
